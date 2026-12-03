@@ -1,0 +1,6 @@
+{
+  "name": "TalentFlow",
+  "description": "AI-powered Recruitment Command Centre for intelligent workflows, candidate intelligence, bounded AI agent operations, human approval gates, and audit recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

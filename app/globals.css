@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #111827;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #DC2626;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #DC2626;
+  --color-surface: #FAFAFA;
+  --color-surface-container-low: #FFFFFF;
+  --color-surface-container: #FFFFFF;
+  --color-surface-container-high: #F3F4F6;
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #4B5563;
+  --color-outline: #E5E7EB;
+  --color-success: #0F766E;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+
+  --font-headline: var(--font-archivo), "Archivo", sans-serif;
+  --font-title: var(--font-archivo), "Archivo", sans-serif;
+  --font-kpi: var(--font-archivo), "Archivo", sans-serif;
+  --font-body: var(--font-lato), "Lato", sans-serif;
+  --font-label: var(--font-lato), "Lato", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 17px;
+  --text-headline-md--line-height: 22px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-md: 14px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--font-weight: 700;
+
+  --text-kpi-value: 28px;
+  --text-kpi-value--line-height: 32px;
+  --text-kpi-value--letter-spacing: -0.6px;
+  --text-kpi-value--font-weight: 700;
+
+  --text-body-md: 13px;
+  --text-body-md--line-height: 19px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 15px;
+  --text-label-sm--font-weight: 700;
+
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 15px;
+  --text-mono-sm--font-weight: 500;
+
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+}
+
+@layer base {
+  body {
+    background-color: #FAFAFA;
+    color: #111827;
+    font-family: var(--font-lato), "Lato", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

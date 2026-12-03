@@ -1,0 +1,5 @@
+TalentFlow is an AI-powered Recruitment Command Centre designed to demonstrate how complex recruitment operations can be managed through intelligent workflows and agentic AI.
+The platform brings together candidate intelligence, application screening, recruitment pipeline management, AI agent orchestration, interview scheduling, human approval workflows and audit management within one unified interface.
+It demonstrates a human-centred approach to agentic UX, where AI agents can interpret objectives, propose execution plans, perform authorised tasks and surface exceptions, while recruitment teams retain visibility, control and decision-making authority.
+The prototype includes seven connected experiences, covering recruitment operations, candidate evaluation, agent workflow planning, live agent monitoring, human approvals, recruitment workflow orchestration and audit trail with exception recovery.
+Built around enterprise-grade UX principles, TalentFlow prioritises operational clarity, transparent AI behaviour, bounded autonomy, evidence-based recommendations and accountable human oversight. You can hotlink images from the html

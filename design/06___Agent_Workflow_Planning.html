@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow — 06 Agent Workflow Planning</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15a6485f14ed952===../../design-systems/06-swiss-precision-minimalism/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111827',
+        'on-primary': '#FFFFFF',
+        'secondary': '#DC2626',
+        'on-secondary': '#FFFFFF',
+        'accent': '#DC2626',
+        'surface': '#FAFAFA',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'kpi': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'kpi-value': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '15px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '15px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs pb-md border-b border-outline">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-sm bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary">hub</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">TalentFlow</span>
+              <span class="font-mono text-mono-sm text-secondary">SWISS GRID</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">06</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
+          <a href="CommandCentreSwissMinimalism.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-body-md">Overview</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">school</span>
+            <span class="text-body-md">Internship Programmes</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-body-md">Applications</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-body-md">Candidates</span>
+          </a>
+          <a href="AgentOperations.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <span class="text-body-md">AI Agents</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-body-md">Agent Activity</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="text-body-md">Interviews</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center justify-between px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span class="text-body-md">Approvals</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">03</span>
+          </a>
+          <a href="AgentWorkflowPlanning.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-surface-container-high border-l-2 border-secondary text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">account_tree</span>
+            <span>Workflow Planning</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">hub</span>
+            <span class="text-body-md">Integrations</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">GOVERNANCE</span>
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-variant">Human sign-off required</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-2xl bg-surface-container border-b border-outline flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-on-surface">domain</span>
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap">Meridian Global Group</span>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative w-80">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input type="text" placeholder="Search workflow templates, rules..." class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <span class="font-mono text-mono-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="AgentOperations.html" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">View Running Agents</a>
+          <a href="PendingHumanDecisionsDrawer.html" aria-label="Notification centre" class="relative p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <div class="flex items-center gap-sm pl-xs">
+            <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-none">Elena Vance</span>
+              <span class="font-body text-label-sm text-on-surface-variant">Recruitment Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+        <!-- Page Header -->
+        <section class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-sm py-0.5 border border-outline bg-surface-container font-mono text-mono-sm text-secondary">SCREEN 05 · PRE-EXECUTION AUTHORISATION</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Agent Workflow Planning</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">Translate a natural-language recruitment objective into a bounded, inspectable execution plan before any agent runs.</p>
+          </div>
+          <div class="border border-outline bg-surface-container rounded-sm px-lg py-sm flex items-center gap-md">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Plan Status</span>
+              <span id="plan-status-label" class="font-title text-title-md text-on-surface">Awaiting Manager Authorisation</span>
+            </div>
+            <span id="plan-status-badge" class="inline-flex items-center gap-xs px-sm py-xs border border-secondary text-secondary font-mono text-mono-sm whitespace-nowrap">
+              DRAFT PLAN
+            </span>
+          </div>
+        </section>
+
+        <!-- Natural-Language Objective Input -->
+        <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-outline pb-sm">
+            <h2 class="font-headline text-headline-md text-on-surface uppercase">Natural-Language Objective</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">SUMMER INTERNSHIP PROGRAMME 2027</span>
+          </div>
+          <div class="flex gap-md items-start">
+            <textarea id="objective-input" rows="2" class="flex-1 rounded-sm border border-outline bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Coordinate technical panel scheduling for the 18 shortlisted Data Science &amp; Software Engineering candidates next week, without sending external invitations until I approve each batch.</textarea>
+            <button type="button" onclick="regeneratePlan()" class="shrink-0 px-lg py-sm rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Update Plan Preview</button>
+          </div>
+          <div class="flex items-center gap-sm flex-wrap">
+            <span class="font-label text-label-sm text-on-surface-variant">Presets:</span>
+            <button type="button" onclick="loadPreset(&#39;scheduling&#39;)" class="px-sm py-xs border border-outline bg-surface hover:bg-surface-container-high font-mono text-mono-sm text-on-surface">Interview Scheduling Batch</button>
+            <button type="button" onclick="loadPreset(&#39;screening&#39;)" class="px-sm py-xs border border-outline bg-surface hover:bg-surface-container-high font-mono text-mono-sm text-on-surface">Eligibility Re-Verification</button>
+          </div>
+        </section>
+
+        <!-- Plan Breakdown Grid -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <!-- Left 7 Columns: Interpretation, Steps, Outputs -->
+          <div class="col-span-7 flex flex-col gap-lg">
+            <!-- Agent Interpretation -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Agent Interpretation</h2>
+                <span class="font-mono text-mono-sm text-primary">STRUCTURED INTENT</span>
+              </div>
+              <p id="plan-interpretation" class="font-body text-body-md text-on-surface"></p>
+            </section>
+
+            <!-- Proposed Execution Steps -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Proposed Execution Steps</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">SEQUENTIAL PLAN</span>
+              </div>
+              <div id="plan-steps" class="flex flex-col divide-y divide-outline"></div>
+            </section>
+
+            <!-- Expected Outputs -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Expected Outputs</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">DELIVERABLES</span>
+              </div>
+              <ul id="plan-outputs" class="flex flex-col gap-xs font-body text-body-md text-on-surface"></ul>
+            </section>
+          </div>
+
+          <!-- Right 5 Columns: Scope, Tools, Permissions, Risks, Approval Controls -->
+          <div class="col-span-5 flex flex-col gap-lg">
+            <!-- Estimated Scope & Dependencies -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Scope &amp; Dependencies</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ESTIMATED</span>
+              </div>
+              <div id="plan-scope" class="grid grid-cols-2 gap-sm"></div>
+            </section>
+
+            <!-- Tools & Permission Requests -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Tools &amp; Permissions Required</h2>
+                <span class="font-mono text-mono-sm text-secondary">LEAST PRIVILEGE</span>
+              </div>
+              <div id="plan-permissions" class="flex flex-col divide-y divide-outline"></div>
+            </section>
+
+            <!-- Risks & Human Approval Gates -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Risks &amp; Approval Gates</h2>
+                <span class="font-mono text-mono-sm text-secondary">MANDATORY</span>
+              </div>
+              <div id="plan-risks" class="flex flex-col gap-sm"></div>
+            </section>
+
+            <!-- Plan Authorisation Controls -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Plan Authorisation</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ELENA VANCE</span>
+              </div>
+              <div id="plan-feedback" role="status" aria-live="polite" class="font-body text-label-sm text-on-surface-variant">Review steps and permission boundaries above before authorising execution.</div>
+              <div class="flex items-center gap-sm flex-wrap">
+                <button type="button" id="btn-approve-plan" onclick="decidePlan(&#39;approved&#39;)" class="flex-1 px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Approve Plan</button>
+                <button type="button" id="btn-edit-plan" onclick="decidePlan(&#39;edit&#39;)" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit Plan</button>
+                <button type="button" id="btn-reject-plan" onclick="decidePlan(&#39;rejected&#39;)" class="px-md py-sm rounded-sm border border-secondary bg-secondary text-on-secondary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Reject Plan</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      scheduling: {
+        objective: 'Coordinate technical panel scheduling for the 18 shortlisted Data Science & Software Engineering candidates next week, without sending external invitations until I approve each batch.',
+        interpretation: 'Assign Candidate Scheduling Agent (Agent 02) to read availability for 18 shortlisted candidates (#TF-27-0412 to #TF-27-0891) and 6 technical interview panels, assemble 18 draft calendar invitations (#INV-401 to #INV-418), and pause at the Pending Human Decisions gate before any external email is sent.',
+        steps: [
+          { num: '01', title: 'Load Shortlisted Cohort & Panel Matrix', detail: 'Read-only query of 18 shortlisted candidates and 6 approved interviewers.', gate: 'AUTO' },
+          { num: '02', title: 'Resolve Timezone & Buffer Constraints', detail: 'Verify 15-minute interviewer buffer across London and Zurich calendars.', gate: 'AUTO' },
+          { num: '03', title: 'Generate 18 Draft Invitations (#INV-401–#INV-418)', detail: 'Store reversible drafts in staging queue; zero external SMTP calls.', gate: 'AUTO' },
+          { num: '04', title: 'Human Approval Gate: Authorise Dispatch', detail: 'Route batch to Elena Vance in Pending Human Decisions Drawer.', gate: 'HUMAN GATE' }
+        ],
+        outputs: [
+          '18 staged interview invitation drafts with panel assignments',
+          'Conflict & buffer verification report across 6 hiring managers',
+          'Pending Human Decisions approval packet'
+        ],
+        scope: [
+          { label: 'Records Affected', value: '18 Candidates' },
+          { label: 'Panels Queried', value: '6 Interviewers' },
+          { label: 'External Sends', value: '0 (Gated)' },
+          { label: 'Reversibility', value: '100% Reversible' }
+        ],
+        permissions: [
+          { tool: 'Applicant Record Store', scope: 'READ-ONLY', risk: 'LOW' },
+          { tool: 'Enterprise Calendar Bridge', scope: 'READ-ONLY', risk: 'LOW' },
+          { tool: 'Invitation Draft Queue', scope: 'WRITE-DRAFT', risk: 'LOW' },
+          { tool: 'Outbound Email Gateway', scope: 'LOCKED (GATE)', risk: 'GATED' }
+        ],
+        risks: [
+          { title: 'Premature Candidate Contact Risk', detail: 'Mitigated: Outbound Email Gateway remains locked until explicit human approval.' },
+          { title: 'Tight Panel Buffer', detail: 'Constraint: Minimum 15m buffer enforced between consecutive technical panels.' }
+        ]
+      },
+      screening: {
+        objective: 'Re-verify degree equivalency and transcript completeness for the 3 flagged eligibility exceptions and surface evidence packets for HR review.',
+        interpretation: 'Assign Application Screening Agent (Agent 01) to re-check accreditation registry entries for #TF-27-0194, #TF-27-0508, and #TF-27-0772, assemble structured missing-document summaries, and escalate to Pending Human Decisions without issuing any rejections.',
+        steps: [
+          { num: '01', title: 'Fetch 3 Flagged Exception Records', detail: 'Read transcripts and submitted equivalency attachments.', gate: 'AUTO' },
+          { num: '02', title: 'Query Accreditation Registry', detail: 'Compare submitted grading scales against approved country tables.', gate: 'AUTO' },
+          { num: '03', title: 'Human Assessment Gate', detail: 'Present evidence vs missing criteria to Elena Vance for final ruling.', gate: 'HUMAN GATE' }
+        ],
+        outputs: [
+          'Structured discrepancy brief for 3 exception records',
+          'Updated eligibility checklist in Candidate Intelligence'
+        ],
+        scope: [
+          { label: 'Records Affected', value: '3 Candidates' },
+          { label: 'Auto-Rejections', value: '0 (Prohibited)' },
+          { label: 'Dependencies', value: 'Registry API' },
+          { label: 'Reversibility', value: '100% Reversible' }
+        ],
+        permissions: [
+          { tool: 'Applicant Record Store', scope: 'READ-ONLY', risk: 'LOW' },
+          { tool: 'Accreditation Registry API', scope: 'READ-ONLY', risk: 'LOW' },
+          { tool: 'Eligibility Flag Queue', scope: 'WRITE-FLAG', risk: 'LOW' }
+        ],
+        risks: [
+          { title: 'False Negative Screening Risk', detail: 'Mitigated: Agent is strictly forbidden from rejecting any candidate.' }
+        ]
+      }
+    };
+
+    function renderPlan(key) {
+      const p = presets[key];
+      document.getElementById('objective-input').value = p.objective;
+      document.getElementById('plan-interpretation').textContent = p.interpretation;
+
+      document.getElementById('plan-steps').innerHTML = p.steps.map(s => `
+        <div class="py-sm first:pt-0 last:pb-0 flex items-start justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="font-mono text-mono-sm text-secondary">${s.num}</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">${s.title}</span>
+              <span class="font-body text-label-sm text-on-surface-variant">${s.detail}</span>
+            </div>
+          </div>
+          <span class="shrink-0 px-sm py-0.5 border ${s.gate === 'HUMAN GATE' ? 'border-secondary text-secondary' : 'border-outline text-on-surface-variant'} font-mono text-mono-sm">${s.gate}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('plan-outputs').innerHTML = p.outputs.map(o => `
+        <li class="flex items-start gap-sm">
+          <span class="material-symbols-outlined text-success">check_circle</span>
+          <span>${o}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('plan-scope').innerHTML = p.scope.map(sc => `
+        <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">${sc.label}</span>
+          <span class="font-title text-title-md text-on-surface">${sc.value}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('plan-permissions').innerHTML = p.permissions.map(pm => `
+        <div class="py-xs first:pt-0 last:pb-0 flex items-center justify-between gap-sm">
+          <span class="font-body text-body-md text-on-surface">${pm.tool}</span>
+          <span class="font-mono text-mono-sm ${pm.risk === 'GATED' ? 'text-secondary' : 'text-primary'}">${pm.scope}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('plan-risks').innerHTML = p.risks.map(r => `
+        <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-secondary">${r.title}</span>
+          <span class="font-body text-label-sm text-on-surface">${r.detail}</span>
+        </div>
+      `).join('');
+    }
+
+    function loadPreset(key) {
+      renderPlan(key);
+      resetDecisionUI();
+    }
+
+    function regeneratePlan() {
+      const text = document.getElementById('objective-input').value.trim();
+      if (text) {
+        document.getElementById('plan-interpretation').textContent = 'Custom objective parsed: "' + text + '" — All external actions remain gated behind Pending Human Decisions.';
+      }
+      resetDecisionUI();
+    }
+
+    function resetDecisionUI() {
+      document.getElementById('plan-status-label').textContent = 'Awaiting Manager Authorisation';
+      const badge = document.getElementById('plan-status-badge');
+      badge.textContent = 'DRAFT PLAN';
+      badge.className = 'inline-flex items-center gap-xs px-sm py-xs border border-secondary text-secondary font-mono text-mono-sm whitespace-nowrap';
+      document.getElementById('plan-feedback').textContent = 'Review steps and permission boundaries above before authorising execution.';
+    }
+
+    function decidePlan(state) {
+      const label = document.getElementById('plan-status-label');
+      const badge = document.getElementById('plan-status-badge');
+      const feedback = document.getElementById('plan-feedback');
+      if (state === 'approved') {
+        label.textContent = 'Authorised by Elena Vance (Prototype)';
+        badge.textContent = 'AUTHORISED';
+        badge.className = 'inline-flex items-center gap-xs px-sm py-xs border border-success text-success font-mono text-mono-sm whitespace-nowrap';
+        feedback.textContent = 'Plan authorised and queued for Agent Operations. External dispatch remains gated until human sign-off.';
+      } else if (state === 'edit') {
+        label.textContent = 'Plan Unlocked for Editing';
+        badge.textContent = 'EDITING';
+        badge.className = 'inline-flex items-center gap-xs px-sm py-xs border border-primary text-primary font-mono text-mono-sm whitespace-nowrap';
+        feedback.textContent = 'Modify the objective above and click Update Plan Preview to revise execution steps.';
+        document.getElementById('objective-input').focus();
+      } else {
+        label.textContent = 'Rejected by Elena Vance';
+        badge.textContent = 'REJECTED';
+        badge.className = 'inline-flex items-center gap-xs px-sm py-xs border border-secondary text-secondary font-mono text-mono-sm whitespace-nowrap';
+        feedback.textContent = 'Plan rejected. No agent tasks were scheduled or executed.';
+      }
+    }
+
+    renderPlan('scheduling');
+  </script>
+
+
+</body></html>

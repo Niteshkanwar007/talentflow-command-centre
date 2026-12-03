@@ -1,0 +1,706 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow — 06 AI Agent Operations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15a6485f14ed952===../../design-systems/06-swiss-precision-minimalism/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111827',
+        'on-primary': '#FFFFFF',
+        'secondary': '#DC2626',
+        'on-secondary': '#FFFFFF',
+        'accent': '#DC2626',
+        'surface': '#FAFAFA',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'kpi': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'kpi-value': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '15px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '15px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs pb-md border-b border-outline">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-sm bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary">hub</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">TalentFlow</span>
+              <span class="font-mono text-mono-sm text-secondary">SWISS GRID</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">06</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
+          <a href="CommandCentreSwissMinimalism.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-body-md">Overview</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">school</span>
+            <span class="text-body-md">Internship Programmes</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-body-md">Applications</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-body-md">Candidates</span>
+          </a>
+          <a href="AgentOperations.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-surface-container-high border-l-2 border-secondary text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">smart_toy</span>
+            <span>AI Agents</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-body-md">Agent Activity</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="text-body-md">Interviews</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center justify-between px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span class="text-body-md">Approvals</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">03</span>
+          </a>
+          <a href="AgentWorkflowPlanning.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="text-body-md">Workflow Planning</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">hub</span>
+            <span class="text-body-md">Integrations</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">GOVERNANCE</span>
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-variant">Human sign-off required</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-2xl bg-surface-container border-b border-outline flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-on-surface">domain</span>
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap">Meridian Global Group</span>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative w-80">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input type="text" placeholder="Search agents, runs, checkpoints..." class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <span class="font-mono text-mono-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="AgentWorkflowPlanning.html" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Plan New Workflow</a>
+          <a href="PendingHumanDecisionsDrawer.html" aria-label="Notification centre" class="relative p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <div class="flex items-center gap-sm pl-xs">
+            <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-none">Elena Vance</span>
+              <span class="font-body text-label-sm text-on-surface-variant">Recruitment Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+        <!-- Page Header -->
+        <section class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-sm py-0.5 border border-outline bg-surface-container font-mono text-mono-sm text-secondary">SCREEN 03 · BOUNDED AUTONOMY</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">AI Agent Operations</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Live execution telemetry, permission boundaries, approval checkpoints and intervention controls.</p>
+          </div>
+          <div class="flex items-center gap-md">
+            <div class="border border-outline bg-surface-container rounded-sm px-lg py-sm flex items-center gap-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Active Programme</span>
+                <span class="font-title text-title-md text-on-surface">Summer Internship Programme 2027</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs border border-success text-success font-mono text-mono-sm whitespace-nowrap">
+                ● 3 AGENTS REGISTERED
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Agent Selector Bar -->
+        <section aria-label="Registered AI Agents" class="grid grid-cols-3 border border-outline bg-surface-container divide-x divide-outline">
+          <button type="button" onclick="selectAgent(&#39;01&#39;)" id="agent-tab-01" class="p-lg text-left bg-surface-container-high border-b-2 border-secondary flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono text-mono-sm text-on-surface-variant">AGENT 01</span>
+              <span id="tab-badge-01" class="px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary">PROCESSING</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Application Screening Agent</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Stage: Eligibility Verification · 186 records</span>
+          </button>
+
+          <button type="button" onclick="selectAgent(&#39;02&#39;)" id="agent-tab-02" class="p-lg text-left bg-surface-container hover:bg-surface-container-high/50 border-b-2 border-transparent flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono text-mono-sm text-secondary">AGENT 02</span>
+              <span id="tab-badge-02" class="px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary">AWAITING APPROVAL</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Candidate Scheduling Agent</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Stage: Invitation Dispatch Gate · 18 drafts</span>
+          </button>
+
+          <button type="button" onclick="selectAgent(&#39;03&#39;)" id="agent-tab-03" class="p-lg text-left bg-surface-container hover:bg-surface-container-high/50 border-b-2 border-transparent flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono text-mono-sm text-success">AGENT 03</span>
+              <span id="tab-badge-03" class="px-sm py-0.5 border border-success font-mono text-mono-sm text-success">COMPLETED</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Recruitment Insights Agent</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Stage: Pipeline Summary · Read-only</span>
+          </button>
+        </section>
+
+        <!-- Status Banner / Live Feedback -->
+        <div id="agent-status-banner" role="status" aria-live="polite" class="border border-outline bg-surface-container px-lg py-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">info</span>
+            <span id="banner-text" class="font-body text-body-md text-on-surface">Inspecting Agent 01 — Application Screening Agent. All actions remain inside approved read/flag permissions.</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">ILLUSTRATIVE TELEMETRY</span>
+        </div>
+
+        <!-- Main Operational Grid -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <!-- Left 8 Columns: Objective, Stage, Timeline, Actions -->
+          <div class="col-span-8 flex flex-col gap-lg">
+            <!-- Agent Identity & Control Strip -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md border-b border-outline pb-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <span id="detail-code" class="font-mono text-mono-sm text-secondary">AGENT 01</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">·</span>
+                    <span id="detail-autonomy" class="font-mono text-mono-sm text-on-surface">SUPERVISED AUTONOMY · TIER 2</span>
+                  </div>
+                  <h2 id="detail-name" class="font-headline text-headline-md text-on-surface">Application Screening Agent</h2>
+                  <p id="detail-objective" class="font-body text-body-md text-on-surface-variant">Assigned Objective: Verify application completeness and degree/right-to-work eligibility for 186 Summer Internship Programme 2027 applicants against approved rubric v2027.2.</p>
+                </div>
+                <span id="detail-status-pill" class="shrink-0 px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary whitespace-nowrap">PROCESSING</span>
+              </div>
+
+              <!-- Current Execution Stage + Controls -->
+              <div class="flex items-center justify-between gap-md flex-wrap">
+                <div class="flex items-center gap-xl">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface-variant uppercase">Current Execution Stage</span>
+                    <span id="detail-stage" class="font-title text-title-md text-on-surface">Stage 3 of 4 — Cross-checking university accreditation</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface-variant uppercase">Progress</span>
+                    <span id="detail-progress" class="font-mono text-title-md text-on-surface tabular-nums">142 / 186 records</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-sm flex-wrap">
+                  <button type="button" id="btn-pause" onclick="controlAgent(&#39;pause&#39;)" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Pause</button>
+                  <button type="button" id="btn-resume" onclick="controlAgent(&#39;resume&#39;)" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Resume</button>
+                  <button type="button" id="btn-intervene" onclick="openInterveneBox()" class="px-md py-sm rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Intervene</button>
+                  <button type="button" id="btn-stop" onclick="controlAgent(&#39;stop&#39;)" class="px-md py-sm rounded-sm border border-secondary bg-secondary text-on-secondary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Stop</button>
+                </div>
+              </div>
+
+              <!-- Intervention Note Box (Hidden until Intervene clicked) -->
+              <div id="intervene-box" class="hidden border border-secondary bg-surface p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-lg text-secondary">Human Intervention Directive</span>
+                  <button type="button" onclick="closeInterveneBox()" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">Cancel</button>
+                </div>
+                <textarea id="intervene-input" rows="2" placeholder="Specify instruction for the agent (e.g. hold UK degree equivalency flags for manual review)..." class="w-full rounded-sm border border-outline bg-surface-container text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+                <div class="flex items-center justify-end gap-sm">
+                  <button type="button" onclick="submitIntervention()" class="px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">Record Intervention &amp; Hold</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Task Execution Timeline -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Task Execution Timeline</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">CHRONOLOGICAL RUN LOG</span>
+              </div>
+              <div id="timeline-list" class="flex flex-col divide-y divide-outline">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+
+            <!-- Planned vs Completed Actions -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Planned vs Completed Actions</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">SCOPE ENFORCEMENT</span>
+              </div>
+              <div class="grid grid-cols-2 gap-lg">
+                <div class="flex flex-col gap-sm">
+                  <span class="font-label text-label-sm text-success uppercase">Completed Actions</span>
+                  <ul id="completed-actions" class="flex flex-col divide-y divide-outline border border-outline bg-surface">
+                    <!-- Populated by JS -->
+                  </ul>
+                </div>
+                <div class="flex flex-col gap-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Planned / Remaining Actions</span>
+                  <ul id="planned-actions" class="flex flex-col divide-y divide-outline border border-outline bg-surface">
+                    <!-- Populated by JS -->
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4 Columns: Permissions, Tools, Checkpoints, Errors, Feed -->
+          <div class="col-span-4 flex flex-col gap-lg">
+            <!-- Permission Boundaries -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Permission Boundaries</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">HARD LIMITS</span>
+              </div>
+              <div id="permissions-list" class="flex flex-col gap-sm">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+
+            <!-- Tools, Systems & Records Accessed -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase whitespace-nowrap">Tools &amp; Records</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">READ / WRITE</span>
+              </div>
+              <div id="tools-list" class="flex flex-col divide-y divide-outline">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+
+            <!-- Pending Approval Checkpoints -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Approval Checkpoints</h2>
+                <span id="checkpoint-count" class="font-mono text-mono-sm text-secondary">01 GATE</span>
+              </div>
+              <div id="checkpoint-card" class="flex flex-col gap-sm">
+                <!-- Populated by JS -->
+              </div>
+              <a href="PendingHumanDecisionsDrawer.html" class="w-full text-center px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Open Pending Human Decisions</a>
+            </section>
+
+            <!-- Errors, Warnings & Recovery -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Warnings &amp; Recovery</h2>
+                <a href="AuditTrailRecovery.html" class="font-mono text-mono-sm text-secondary hover:underline">Audit Trail →</a>
+              </div>
+              <div id="warnings-box" class="flex flex-col gap-sm">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+
+            <!-- Live Activity Feed -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Live Activity Feed</h2>
+                <span class="font-mono text-mono-sm text-success">● LIVE</span>
+              </div>
+              <div id="live-feed" class="flex flex-col divide-y divide-outline">
+                <!-- Populated by JS -->
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const agentsData = {
+      '01': {
+        code: 'AGENT 01',
+        name: 'Application Screening Agent',
+        status: 'PROCESSING',
+        statusTone: 'primary',
+        autonomy: 'SUPERVISED AUTONOMY · TIER 2',
+        objective: 'Assigned Objective: Verify application completeness and degree/right-to-work eligibility for 186 Summer Internship Programme 2027 applicants against approved rubric v2027.2.',
+        stage: 'Stage 3 of 4 — Cross-checking university accreditation',
+        progress: '142 / 186 records',
+        timeline: [
+          { time: '09:12:04', title: 'Run initiated by Programme Rule #SP27-01', meta: 'Scope: 186 unscreened applications', state: 'DONE', tone: 'success' },
+          { time: '09:14:22', title: 'Document completeness check finished', meta: '183 complete · 3 missing transcript items', state: 'DONE', tone: 'success' },
+          { time: '09:17:49', title: 'University accreditation & equivalency check', meta: '3 degree equivalency exceptions flagged for human review', state: 'ACTIVE', tone: 'primary' },
+          { time: 'Pending', title: 'Publish structured evidence packets to Candidate Intelligence', meta: 'Awaits completion of remaining 44 records', state: 'QUEUED', tone: 'variant' }
+        ],
+        completed: [
+          'Parsed 186 PDF transcripts and CV attachments',
+          'Verified graduation year window (2027–2028) for 183 records',
+          'Flagged 3 non-standard degree equivalency cases for human review'
+        ],
+        planned: [
+          'Complete remaining 44 accreditation lookups',
+          'Attach verified evidence citations to Candidate Intelligence',
+          'Route 3 exceptions to Pending Human Decisions'
+        ],
+        permissions: [
+          { label: 'Read Applications & Transcripts', allowed: true },
+          { label: 'Write Eligibility Flags (Draft)', allowed: true },
+          { label: 'Reject Candidates Automatically', allowed: false },
+          { label: 'Send External Candidate Emails', allowed: false }
+        ],
+        tools: [
+          { name: 'Applicant Record Store', access: 'READ-ONLY', count: '186 records' },
+          { name: 'Accreditation Registry API', access: 'READ-ONLY', count: '142 queries' },
+          { name: 'Eligibility Flag Queue', access: 'WRITE-FLAG', count: '3 flags' }
+        ],
+        checkpointCount: '01 GATE',
+        checkpointTitle: '3 Eligibility Exceptions require human assessment',
+        checkpointDesc: 'Agent cannot auto-reject degree equivalency edge cases (#TF-27-0194, #TF-27-0508, #TF-27-0772).',
+        warnings: [
+          { level: 'WARNING', text: '3 records missing official grading scale conversion; held for human decision.' }
+        ],
+        feed: [
+          { time: '2m ago', text: 'Verified accreditation for #TF-27-0619 (TU Munich).' },
+          { time: '4m ago', text: 'Flagged degree equivalency exception on #TF-27-0508.' },
+          { time: '6m ago', text: 'Completed completeness pass for Track: Data Science.' }
+        ]
+      },
+      '02': {
+        code: 'AGENT 02',
+        name: 'Candidate Scheduling Agent',
+        status: 'AWAITING APPROVAL',
+        statusTone: 'secondary',
+        autonomy: 'GATED EXECUTION · TIER 1',
+        objective: 'Assigned Objective: Match 18 shortlisted Summer Internship candidates with hiring manager interview panels and prepare draft invitations without sending.',
+        stage: 'Stage 4 of 4 — Held at Human Approval Gate',
+        progress: '18 / 18 drafts held',
+        timeline: [
+          { time: '08:40:10', title: 'Read shortlisted candidate availability windows', meta: '18 candidates (#TF-27-0412 to #TF-27-0891)', state: 'DONE', tone: 'success' },
+          { time: '08:44:55', title: 'Matched 6 hiring manager calendar slots', meta: 'Zero double-bookings detected across London & Zurich', state: 'DONE', tone: 'success' },
+          { time: '08:47:12', title: 'Generated 18 interview invitation drafts (#INV-401–#INV-418)', meta: 'External SMTP dispatch blocked by governance rule', state: 'HELD', tone: 'secondary' }
+        ],
+        completed: [
+          'Queried read-only interviewer calendars (next 7 days)',
+          'Validated timezone offsets for 18 candidates',
+          'Assembled 18 reversible invitation drafts (#INV-401 to #INV-418)'
+        ],
+        planned: [
+          'Await explicit approval from Elena Vance',
+          'Dispatch 18 calendar invitations upon confirmation',
+          'Log delivery receipts in Audit Trail'
+        ],
+        permissions: [
+          { label: 'Read Hiring Manager Calendars', allowed: true },
+          { label: 'Prepare Draft Invitations', allowed: true },
+          { label: 'Dispatch External Emails', allowed: false },
+          { label: 'Override Panel Capacity', allowed: false }
+        ],
+        tools: [
+          { name: 'Enterprise Calendar Bridge', access: 'READ-ONLY', count: '6 panels' },
+          { name: 'Invitation Draft Queue', access: 'HOLD-DRAFT', count: '18 drafts' },
+          { name: 'Outbound Email Gateway', access: 'LOCKED', count: '0 sent' }
+        ],
+        checkpointCount: '01 GATE',
+        checkpointTitle: '18 Interview Invitations awaiting authorisation',
+        checkpointDesc: 'External communication gate active. No invitations have been sent.',
+        warnings: [
+          { level: 'INFO', text: 'Panel slot #ZM-14 has only 15m buffer; flagged in invitation review packet.' }
+        ],
+        feed: [
+          { time: '28m ago', text: 'Held 18 invitation drafts at approval gate.' },
+          { time: '31m ago', text: 'Verified calendar availability for Hiring Manager M. Lindqvist.' },
+          { time: '34m ago', text: 'Loaded shortlist batch #SP27-SL-04.' }
+        ]
+      },
+      '03': {
+        code: 'AGENT 03',
+        name: 'Recruitment Insights Agent',
+        status: 'COMPLETED',
+        statusTone: 'success',
+        autonomy: 'READ-ONLY ANALYST · TIER 1',
+        objective: 'Assigned Objective: Compile an operational pipeline summary for Summer Internship Programme 2027 without modifying any candidate or programme records.',
+        stage: 'Completed — Summary published to Command Centre',
+        progress: '2,480 / 2,480 analysed',
+        timeline: [
+          { time: '08:05:00', title: 'Aggregated anonymised funnel metrics across 6 tracks', meta: '2,480 applications · 64 shortlisted', state: 'DONE', tone: 'success' },
+          { time: '08:06:18', title: 'Computed SLA adherence (94% eligibility SLA)', meta: 'Identified 3 pending offer sign-offs due in 48h', state: 'DONE', tone: 'success' },
+          { time: '08:07:02', title: 'Published read-only briefing to Recruitment Manager', meta: 'Zero write operations executed', state: 'DONE', tone: 'success' }
+        ],
+        completed: [
+          'Aggregated programme funnel counts (2,480 → 186 → 64 → 28 → 12)',
+          'Calculated track-level conversion rates',
+          'Published read-only executive briefing'
+        ],
+        planned: [
+          'Next scheduled refresh at 14:00 UTC'
+        ],
+        permissions: [
+          { label: 'Read Aggregated Pipeline Metrics', allowed: true },
+          { label: 'Modify Candidate Records', allowed: false },
+          { label: 'Trigger Workflow Transitions', allowed: false },
+          { label: 'Send External Communications', allowed: false }
+        ],
+        tools: [
+          { name: 'Pipeline Telemetry Warehouse', access: 'READ-ONLY', count: '2,480 rows' },
+          { name: 'Command Centre Briefings', access: 'PUBLISH-NOTE', count: '1 report' }
+        ],
+        checkpointCount: '00 GATES',
+        checkpointTitle: 'No human approval required',
+        checkpointDesc: 'Read-only analytical run completed within bounded permissions.',
+        warnings: [
+          { level: 'OK', text: 'Zero errors or permission boundary violations recorded.' }
+        ],
+        feed: [
+          { time: '1h ago', text: 'Completed Summer Internship Programme 2027 summary.' },
+          { time: '1h ago', text: 'Verified read-only snapshot integrity.' }
+        ]
+      }
+    };
+
+    let currentAgent = '01';
+
+    function toneClass(tone) {
+      if (tone === 'secondary') return 'border-secondary text-secondary';
+      if (tone === 'success') return 'border-success text-success';
+      if (tone === 'primary') return 'border-primary text-primary';
+      return 'border-outline text-on-surface-variant';
+    }
+
+    function renderAgent(id) {
+      currentAgent = id;
+      const a = agentsData[id];
+      ['01', '02', '03'].forEach(k => {
+        const tab = document.getElementById('agent-tab-' + k);
+        if (k === id) {
+          tab.classList.add('bg-surface-container-high', 'border-secondary');
+          tab.classList.remove('bg-surface-container', 'border-transparent');
+        } else {
+          tab.classList.remove('bg-surface-container-high', 'border-secondary');
+          tab.classList.add('bg-surface-container', 'border-transparent');
+        }
+      });
+
+      document.getElementById('detail-code').textContent = a.code;
+      document.getElementById('detail-autonomy').textContent = a.autonomy;
+      document.getElementById('detail-name').textContent = a.name;
+      document.getElementById('detail-objective').textContent = a.objective;
+      document.getElementById('detail-stage').textContent = a.stage;
+      document.getElementById('detail-progress').textContent = a.progress;
+
+      const pill = document.getElementById('detail-status-pill');
+      pill.textContent = a.status;
+      pill.className = 'shrink-0 px-sm py-0.5 border font-mono text-mono-sm whitespace-nowrap ' + toneClass(a.statusTone);
+
+      const tabBadge = document.getElementById('tab-badge-' + id);
+      tabBadge.textContent = a.status;
+      tabBadge.className = 'px-sm py-0.5 border font-mono text-mono-sm ' + toneClass(a.statusTone);
+
+      document.getElementById('timeline-list').innerHTML = a.timeline.map(item => `
+        <div class="py-sm first:pt-0 last:pb-0 flex items-start justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant w-16 shrink-0 tabular-nums">${item.time}</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">${item.title}</span>
+              <span class="font-body text-label-sm text-on-surface-variant">${item.meta}</span>
+            </div>
+          </div>
+          <span class="shrink-0 px-sm py-0.5 border font-mono text-mono-sm ${toneClass(item.tone)}">${item.state}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('completed-actions').innerHTML = a.completed.map(c => `
+        <li class="p-sm flex items-start gap-sm text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-success">check_circle</span>
+          <span>${c}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('planned-actions').innerHTML = a.planned.map(p => `
+        <li class="p-sm flex items-start gap-sm text-body-md text-on-surface-variant">
+          <span class="material-symbols-outlined text-on-surface-variant">radio_button_unchecked</span>
+          <span>${p}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('permissions-list').innerHTML = a.permissions.map(perm => `
+        <div class="flex items-center justify-between gap-sm py-xs border-b border-outline last:border-b-0">
+          <span class="font-body text-body-md text-on-surface">${perm.label}</span>
+          <span class="font-mono text-mono-sm ${perm.allowed ? 'text-success' : 'text-secondary'}">${perm.allowed ? 'ALLOWED' : 'BLOCKED'}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('tools-list').innerHTML = a.tools.map(t => `
+        <div class="py-xs first:pt-0 last:pb-0 flex items-center justify-between gap-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface">${t.name}</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">${t.count}</span>
+          </div>
+          <span class="font-mono text-mono-sm text-primary">${t.access}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('checkpoint-count').textContent = a.checkpointCount;
+      document.getElementById('checkpoint-card').innerHTML = `
+        <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface">${a.checkpointTitle}</span>
+          <span class="font-body text-label-sm text-on-surface-variant">${a.checkpointDesc}</span>
+        </div>
+      `;
+
+      document.getElementById('warnings-box').innerHTML = a.warnings.map(w => `
+        <div class="border ${w.level === 'WARNING' ? 'border-warning' : 'border-outline'} bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-mono text-mono-sm ${w.level === 'WARNING' ? 'text-warning' : 'text-on-surface-variant'}">${w.level}</span>
+          <span class="font-body text-label-sm text-on-surface">${w.text}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('live-feed').innerHTML = a.feed.map(f => `
+        <div class="py-xs first:pt-0 last:pb-0 flex items-start justify-between gap-sm">
+          <span class="font-body text-label-sm text-on-surface">${f.text}</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant shrink-0">${f.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectAgent(id) {
+      closeInterveneBox();
+      renderAgent(id);
+      document.getElementById('banner-text').textContent = 'Inspecting ' + agentsData[id].code + ' — ' + agentsData[id].name + '.';
+    }
+
+    function controlAgent(action) {
+      const a = agentsData[currentAgent];
+      if (action === 'pause') {
+        a.status = 'PAUSED BY HUMAN';
+        a.statusTone = 'secondary';
+        a.feed.unshift({ time: 'Just now', text: 'Paused by Elena Vance (Recruitment Manager).' });
+        document.getElementById('banner-text').textContent = a.name + ' paused by Elena Vance. No further automated steps will execute.';
+      } else if (action === 'resume') {
+        a.status = currentAgent === '02' ? 'AWAITING APPROVAL' : 'PROCESSING';
+        a.statusTone = currentAgent === '02' ? 'secondary' : 'primary';
+        a.feed.unshift({ time: 'Just now', text: 'Resumed within bounded permissions by Elena Vance.' });
+        document.getElementById('banner-text').textContent = a.name + ' resumed within approved permission boundaries.';
+      } else if (action === 'stop') {
+        a.status = 'STOPPED';
+        a.statusTone = 'secondary';
+        a.feed.unshift({ time: 'Just now', text: 'Execution terminated by Elena Vance. State preserved in audit log.' });
+        document.getElementById('banner-text').textContent = a.name + ' stopped. Partial progress preserved for audit.';
+      }
+      renderAgent(currentAgent);
+    }
+
+    function openInterveneBox() {
+      document.getElementById('intervene-box').classList.remove('hidden');
+      document.getElementById('intervene-input').focus();
+    }
+
+    function closeInterveneBox() {
+      document.getElementById('intervene-box').classList.add('hidden');
+    }
+
+    function submitIntervention() {
+      const note = document.getElementById('intervene-input').value.trim() || 'Manual review hold applied by Elena Vance.';
+      const a = agentsData[currentAgent];
+      a.status = 'INTERVENTION HOLD';
+      a.statusTone = 'secondary';
+      a.timeline.unshift({ time: 'Just now', title: 'Human Intervention Recorded (Elena Vance)', meta: note, state: 'HOLD', tone: 'secondary' });
+      a.feed.unshift({ time: 'Just now', text: 'Intervention: ' + note });
+      document.getElementById('intervene-input').value = '';
+      closeInterveneBox();
+      renderAgent(currentAgent);
+      document.getElementById('banner-text').textContent = 'Intervention directive recorded and agent placed on hold.';
+    }
+
+    renderAgent('01');
+  </script>
+
+
+</body></html>

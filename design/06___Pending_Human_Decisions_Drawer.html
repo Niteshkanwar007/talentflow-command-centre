@@ -1,0 +1,1125 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow — Pending Human Decisions Review Drawer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15a6485f14ed952===../../design-systems/06-swiss-precision-minimalism/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111827',
+        'on-primary': '#FFFFFF',
+        'secondary': '#DC2626',
+        'on-secondary': '#FFFFFF',
+        'accent': '#DC2626',
+        'surface': '#FAFAFA',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'kpi': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'kpi-value': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '15px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '15px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="relative min-h-screen w-full flex">
+    <!-- Preserved @06 Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs pb-md border-b border-outline">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-sm bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary">hub</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">TalentFlow</span>
+              <span class="font-mono text-mono-sm text-secondary">SWISS GRID</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">06</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
+          <a href="CommandCentreSwissMinimalism.html" class="flex items-center gap-md px-md py-sm rounded-sm bg-surface-container-high border-l-2 border-secondary text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">school</span>
+            <span class="text-body-md">Internship Programmes</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-body-md">Applications</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-body-md">Candidates</span>
+          </a>
+          <a href="AgentOperations.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <span class="text-body-md">AI Agents</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-body-md">Agent Activity</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="text-body-md">Interviews</span>
+          </a>
+          <button type="button" onclick="openDrawer(&#39;invitations&#39;)" class="w-full flex items-center justify-between px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 text-left">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span class="text-body-md">Approvals</span>
+            </span>
+            <span id="nav-approvals-count" class="font-mono text-mono-sm text-secondary tabular-nums">03</span>
+          </button>
+          <a href="AgentWorkflowPlanning.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="text-body-md">Workflow Planning</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">hub</span>
+            <span class="text-body-md">Integrations</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">GOVERNANCE</span>
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-variant">Human sign-off required</span>
+      </div>
+    </aside>
+
+    <!-- Preserved @06 Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-2xl bg-surface-container border-b border-outline flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-on-surface">domain</span>
+            <span class="font-label text-label-lg text-on-surface">Meridian Global Group</span>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative w-80">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input type="text" placeholder="Search candidates, programmes, logs..." class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <span class="font-mono text-mono-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notification centre" class="relative p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+          </button>
+          <button type="button" aria-label="Help" class="p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined">help_outline</span>
+          </button>
+          <div class="h-6 w-px bg-outline"></div>
+          <div class="flex items-center gap-sm pl-xs">
+            <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-none">Elena Vance</span>
+              <span class="font-body text-label-sm text-on-surface-variant">Recruitment Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+        <section class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-sm py-0.5 border border-outline bg-surface-container font-mono text-mono-sm text-secondary">CONCEPT 06 · SWISS PRECISION</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Recruitment Command Centre</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Your recruitment operations, people and AI agents in one workspace.</p>
+          </div>
+          <div class="border border-outline bg-surface-container rounded-sm px-lg py-sm flex items-center gap-md">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Active Programme</span>
+              <span class="font-title text-title-md text-on-surface">Summer Internship Programme 2027</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs border border-success text-success font-mono text-mono-sm">
+              ● ACTIVE
+            </span>
+          </div>
+        </section>
+
+        <!-- KPI Section -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-5 border border-outline bg-surface-container divide-x divide-outline">
+          <div class="p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Applications Received</span>
+            <span class="font-kpi text-kpi-value text-on-surface tabular-nums">2,480</span>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-surface-variant">6 tracks</span>
+              <span class="font-mono text-mono-sm text-success">+14.2%</span>
+            </div>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Under Review</span>
+            <span class="font-kpi text-kpi-value text-on-surface tabular-nums">186</span>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-surface-variant">Eligibility</span>
+              <span class="font-mono text-mono-sm text-on-surface">94% SLA</span>
+            </div>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Shortlisted</span>
+            <span class="font-kpi text-kpi-value text-on-surface tabular-nums">64</span>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-surface-variant">Manager ready</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">2.6% rate</span>
+            </div>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Interviews Scheduled</span>
+            <span class="font-kpi text-kpi-value text-on-surface tabular-nums">28</span>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-surface-variant">Next 7 days</span>
+              <span class="font-mono text-mono-sm text-warning">18 pending</span>
+            </div>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Offers Pending</span>
+            <span class="font-kpi text-kpi-value text-on-surface tabular-nums">12</span>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-surface-variant">Final sign-off</span>
+              <span class="font-mono text-mono-sm text-secondary">3 due 48h</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recruitment Pipeline -->
+        <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-outline pb-sm">
+            <h2 class="font-headline text-headline-md text-on-surface uppercase">Recruitment Pipeline</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">SUMMER INTERNSHIP PROGRAMME 2027</span>
+          </div>
+          <div class="grid grid-cols-6 divide-x divide-outline border border-outline">
+            <div class="p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Applications Received</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">2,480</span>
+              <div class="w-full h-1 bg-surface-container-high"><div class="h-full w-full bg-primary"></div></div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">100%</span>
+            </div>
+            <div class="p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Eligibility Review</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">186</span>
+              <div class="w-full h-1 bg-surface-container-high"><div class="h-full w-4/5 bg-primary"></div></div>
+              <span class="font-mono text-mono-sm text-on-surface">AI Screen</span>
+            </div>
+            <div class="p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Initial Screening</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">186</span>
+              <div class="w-full h-1 bg-surface-container-high"><div class="h-full w-3/5 bg-primary"></div></div>
+              <span class="font-mono text-mono-sm text-on-surface">Rubric</span>
+            </div>
+            <div class="p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Human Review</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">64</span>
+              <div class="w-full h-1 bg-surface-container-high"><div class="h-full w-2/5 bg-secondary"></div></div>
+              <span class="font-mono text-mono-sm text-secondary">Human Gate</span>
+            </div>
+            <div class="p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Interview</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">28</span>
+              <div class="w-full h-1 bg-surface-container-high"><div class="h-full w-1/3 bg-primary"></div></div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Scheduled</span>
+            </div>
+            <div class="p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Final Decision</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">12</span>
+              <div class="w-full h-1 bg-surface-container-high"><div class="h-full w-1/4 bg-success"></div></div>
+              <span class="font-mono text-mono-sm text-success">Offers</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Operational Workspace -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <section class="col-span-7 border border-outline bg-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-outline pb-sm">
+              <h2 class="font-headline text-headline-md text-on-surface uppercase">AI Agent Operations</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant">BOUNDED PERMISSIONS</span>
+            </div>
+            <div class="flex flex-col divide-y divide-outline">
+              <article class="py-md first:pt-0 flex flex-col gap-sm">
+                <div class="flex items-start justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface-variant">01</span>
+                    <div>
+                      <h3 class="font-title text-title-md text-on-surface">Application Screening Agent</h3>
+                      <p class="font-body text-body-md text-on-surface-variant">Reviewing application completeness and eligibility against approved programme criteria.</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary">PROCESSING</span>
+                </div>
+                <div class="grid grid-cols-3 gap-sm pt-xs">
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Activity</span>
+                    <span class="font-body text-label-sm text-on-surface">Currently processing applications.</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Permissions</span>
+                    <span class="font-mono text-mono-sm text-on-surface">Read: Apps · Flag: Elig.</span>
+                  </div>
+                  <div class="flex items-end justify-end gap-sm">
+                    <button type="button" class="px-sm py-xs border border-outline text-label-sm text-on-surface-variant">Pause</button>
+                    <button type="button" class="px-md py-xs border border-primary font-label text-label-sm text-primary">View Details</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="py-md flex flex-col gap-sm">
+                <div class="flex items-start justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-sm text-secondary">02</span>
+                    <div>
+                      <h3 class="font-title text-title-md text-on-surface">Candidate Scheduling Agent</h3>
+                      <p class="font-body text-body-md text-on-surface-variant">Preparing interview invitations for shortlisted candidates.</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary">AWAITING APPROVAL</span>
+                </div>
+                <div class="grid grid-cols-3 gap-sm pt-xs">
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Approval Gate</span>
+                    <span class="font-label text-label-sm text-secondary">Human approval required before invitations are sent.</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Permissions</span>
+                    <span class="font-mono text-mono-sm text-on-surface">Read: Cal · Hold: Email</span>
+                  </div>
+                  <div class="flex items-end justify-end">
+                    <button type="button" onclick="openDrawer(&#39;invitations&#39;)" class="px-md py-xs border border-primary font-label text-label-sm text-primary">View Details</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="py-md last:pb-0 flex flex-col gap-sm">
+                <div class="flex items-start justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-sm text-success">03</span>
+                    <div>
+                      <h3 class="font-title text-title-md text-on-surface">Recruitment Insights Agent</h3>
+                      <p class="font-body text-body-md text-on-surface-variant">Preparing a recruitment pipeline summary for the programme manager.</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-sm py-0.5 border border-success font-mono text-mono-sm text-success">COMPLETED</span>
+                </div>
+                <div class="grid grid-cols-3 gap-sm pt-xs">
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Outcome</span>
+                    <span class="font-body text-label-sm text-on-surface">Task completed.</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Permissions</span>
+                    <span class="font-mono text-mono-sm text-on-surface">Read-only: Metrics</span>
+                  </div>
+                  <div class="flex items-end justify-end">
+                    <button type="button" class="px-md py-xs border border-primary font-label text-label-sm text-primary">View Details</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <div class="col-span-5 flex flex-col gap-lg">
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Pending Human Decisions</h2>
+                <span id="dash-pending-count" class="font-mono text-mono-sm text-secondary">03 REQUIRED</span>
+              </div>
+              <div class="flex flex-col divide-y divide-outline">
+                <div class="py-sm first:pt-0 flex items-center justify-between gap-md">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface">Review 12 shortlisted candidates.</span>
+                    <span id="dash-status-candidates" class="font-body text-label-sm text-on-surface-variant">2027 rubric · Evidence attached</span>
+                  </div>
+                  <button type="button" onclick="openDrawer(&#39;candidates&#39;)" class="shrink-0 px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm">Review Candidates</button>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface">Approve 18 interview invitations.</span>
+                    <span id="dash-status-invitations" class="font-body text-label-sm text-on-surface-variant">Prepared by Scheduling Agent</span>
+                  </div>
+                  <button type="button" onclick="openDrawer(&#39;invitations&#39;)" class="shrink-0 px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm">Approve Invitations</button>
+                </div>
+                <div class="py-sm last:pb-0 flex items-center justify-between gap-md">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-surface">Resolve 3 eligibility exceptions.</span>
+                    <span id="dash-status-exceptions" class="font-body text-label-sm text-on-surface-variant">Degree equivalency flags</span>
+                  </div>
+                  <button type="button" onclick="openDrawer(&#39;exceptions&#39;)" class="shrink-0 px-md py-sm rounded-sm bg-secondary text-on-secondary font-label text-label-sm">Resolve Exceptions</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Recent Activity</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">AUDIT LOG</span>
+              </div>
+              <div id="dashboard-activity-list" class="flex flex-col divide-y divide-outline">
+                <div class="py-sm first:pt-0 flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Application Screening Agent</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Started eligibility review.</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block font-mono text-mono-sm text-primary">PROCESSING</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">2m ago</span>
+                  </div>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Recruitment Manager</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Reviewed shortlisted applications.</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block font-mono text-mono-sm text-success">APPROVED</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">14m ago</span>
+                  </div>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Candidate Scheduling Agent</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Prepared interview invitations.</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block font-mono text-mono-sm text-secondary">AWAITING APPROVAL</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">28m ago</span>
+                  </div>
+                </div>
+                <div class="py-sm last:pb-0 flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Recruitment Insights Agent</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Completed a programme summary.</span>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="block font-mono text-mono-sm text-success">COMPLETED</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">1h ago</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Right-Side Review Drawer -->
+    <div id="drawer-overlay" class="fixed inset-0 z-40 flex justify-end bg-transparent">
+      <div class="flex-1" onclick="closeDrawer()" aria-hidden="true"></div>
+      <aside id="review-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-describedby="drawer-subtitle" class="w-[820px] max-w-full bg-surface-container border-l-2 border-primary shadow-[-16px_0_40px_rgba(17,24,39,0.14)] flex flex-col justify-between">
+        <!-- Live Region for Screen Readers -->
+        <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Drawer Header -->
+        <div class="px-2xl py-lg border-b border-outline bg-surface flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary" id="drawer-urgency-badge">3 PENDING CATEGORIES · ACTION REQUIRED</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">SUMMER INTERNSHIP PROGRAMME 2027</span>
+            </div>
+            <h2 id="drawer-title" class="font-headline text-headline-lg text-on-surface">Pending Human Decisions</h2>
+            <p id="drawer-subtitle" class="font-body text-body-md text-on-surface-variant">Actions prepared by AI agents requiring authorised human review.</p>
+          </div>
+          <button type="button" id="drawer-close-btn" onclick="closeDrawer()" aria-label="Close Pending Human Decisions drawer" class="p-sm border border-outline bg-surface-container hover:bg-surface-container-high text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <!-- Drawer Body: Decision Queue + Selected Detail -->
+        <div id="drawer-body-normal" class="flex-1 grid grid-cols-12 divide-x divide-outline">
+          <!-- Left: Queue Management (Open vs Resolved) -->
+          <div class="col-span-4 bg-surface flex flex-col justify-between divide-y divide-outline">
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="px-lg py-md flex items-center justify-between bg-surface-container-high/40">
+                <span class="font-label text-label-sm text-on-surface uppercase">Open Decisions</span>
+                <span class="font-mono text-mono-sm text-secondary" id="open-queue-counter">3 OPEN</span>
+              </div>
+
+              <div id="open-queue-list" class="flex flex-col divide-y divide-outline">
+                <button type="button" onclick="selectDecision(&#39;candidates&#39;)" id="queue-item-candidates" aria-label="Inspect Candidate Review: 12 shortlisted candidates" class="text-left p-lg flex flex-col gap-xs hover:bg-surface-container-high/50 border-l-2 border-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-mono text-mono-sm text-on-surface-variant">A · CANDIDATE REVIEW</span>
+                    <span id="badge-candidates" class="px-xs py-0.5 border border-outline font-mono text-mono-sm text-on-surface-variant">PENDING</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">12 shortlisted candidates</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Requiring human review against 2027 criteria.</span>
+                </button>
+
+                <button type="button" onclick="selectDecision(&#39;invitations&#39;)" id="queue-item-invitations" aria-label="Inspect Interview Invitations: 18 interview invitations" class="text-left p-lg flex flex-col gap-xs bg-surface-container border-l-2 border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-mono text-mono-sm text-secondary">B · INTERVIEW INVITATIONS</span>
+                    <span id="badge-invitations" class="px-xs py-0.5 border border-secondary font-mono text-mono-sm text-secondary">AWAITING</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">18 interview invitations</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Prepared by Candidate Scheduling Agent.</span>
+                </button>
+
+                <button type="button" onclick="selectDecision(&#39;exceptions&#39;)" id="queue-item-exceptions" aria-label="Inspect Eligibility Exceptions: 3 exceptions" class="text-left p-lg flex flex-col gap-xs hover:bg-surface-container-high/50 border-l-2 border-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+                  <div class="flex items-center justify-between gap-xs">
+                    <span class="font-mono text-mono-sm text-warning">C · ELIGIBILITY EXCEPTIONS</span>
+                    <span id="badge-exceptions" class="px-xs py-0.5 border border-warning font-mono text-mono-sm text-warning">URGENT · 48H</span>
+                  </div>
+                  <span class="font-title text-title-md text-on-surface">3 eligibility exceptions</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Requiring human policy assessment.</span>
+                </button>
+              </div>
+
+              <!-- Open Queue Empty State (shown automatically when all open items are resolved) -->
+              <div id="open-queue-empty" class="hidden p-lg flex flex-col gap-xs bg-surface">
+                <span class="font-label text-label-sm text-success">ALL OPEN ITEMS RESOLVED</span>
+                <span class="font-body text-label-sm text-on-surface-variant">Select a resolved item below to inspect its recorded outcome.</span>
+              </div>
+            </div>
+
+            <!-- Resolved Decisions Section -->
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="px-lg py-md flex items-center justify-between bg-surface-container-high/40">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Resolved Decisions</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" id="resolved-queue-counter">0 RESOLVED</span>
+              </div>
+              <div id="resolved-queue-list" class="flex flex-col divide-y divide-outline">
+                <div id="resolved-queue-placeholder" class="px-lg py-md font-body text-label-sm text-on-surface-variant">No decisions resolved in this session yet.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Selected Decision Detail (8 cols) -->
+          <div class="col-span-8 p-xl flex flex-col gap-lg bg-surface-container">
+            <!-- Internal Loading Banner (used briefly during state transitions) -->
+            <div id="detail-loading-banner" class="hidden border border-outline bg-surface px-md py-sm flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface">SYNCHRONISING DECISION RECORD...</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">AUDIT SYNC</span>
+            </div>
+
+            <!-- Recorded Decision Outcome Banner -->
+            <div id="detail-status-banner" class="hidden border p-md flex items-center justify-between gap-md bg-surface">
+              <div class="flex flex-col gap-xs">
+                <span id="detail-status-title" class="font-label text-label-lg"></span>
+                <span id="detail-status-meta" class="font-mono text-mono-sm"></span>
+                <span id="detail-status-note" class="hidden font-body text-label-sm text-on-surface"></span>
+              </div>
+              <span id="detail-status-chip" class="shrink-0 px-sm py-0.5 border font-mono text-mono-sm"></span>
+            </div>
+
+            <!-- Agent Proposal & Rationale -->
+            <section class="flex flex-col gap-sm pb-md border-b border-outline">
+              <div class="flex items-center justify-between gap-sm">
+                <span id="detail-category-tag" class="font-mono text-mono-sm text-secondary">B · INTERVIEW INVITATIONS</span>
+                <span id="detail-agent-name" class="font-mono text-mono-sm text-on-surface-variant">AGENT 02 · CANDIDATE SCHEDULING AGENT</span>
+              </div>
+              <h3 id="detail-heading" class="font-headline text-headline-md text-on-surface"></h3>
+              <div class="grid grid-cols-2 gap-md pt-xs">
+                <div class="border border-outline bg-surface p-md flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">What the AI Agent Proposes</span>
+                  <p id="detail-proposal" class="font-body text-body-md text-on-surface"></p>
+                </div>
+                <div class="border border-outline bg-surface p-md flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Why Prepared</span>
+                  <p id="detail-why" class="font-body text-body-md text-on-surface"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Supporting Evidence & Sample Data Distinction -->
+            <section class="flex flex-col gap-sm pb-md border-b border-outline">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface uppercase">Supporting Evidence &amp; Epistemic Status</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ILLUSTRATIVE SAMPLE DATA · ADVISORY ONLY</span>
+              </div>
+              <div id="detail-evidence-list" class="flex flex-col divide-y divide-outline border border-outline bg-surface"></div>
+            </section>
+
+            <!-- Recipients, Affected Records & Bounded Agent Permissions -->
+            <section class="grid grid-cols-2 gap-md pb-md border-b border-outline">
+              <div class="border border-outline bg-surface p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Recipients &amp; Affected Records</span>
+                <p id="detail-records" class="font-mono text-mono-sm text-on-surface"></p>
+              </div>
+              <div class="border border-outline bg-surface p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Bounded Agent Permissions</span>
+                <p id="detail-permissions" class="font-mono text-mono-sm text-on-surface"></p>
+              </div>
+            </section>
+
+            <!-- Consequences & Reversibility -->
+            <section class="grid grid-cols-3 border border-outline divide-x divide-outline bg-surface">
+              <div class="p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-success uppercase">If Approved</span>
+                <p id="detail-if-approved" class="font-body text-label-sm text-on-surface"></p>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-secondary uppercase">If Rejected</span>
+                <p id="detail-if-rejected" class="font-body text-label-sm text-on-surface"></p>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Reversibility</span>
+                <p id="detail-reversibility" class="font-body text-label-sm text-on-surface"></p>
+              </div>
+            </section>
+
+            <!-- Confirmation Step for Approve / Reject -->
+            <section id="confirmation-box" class="hidden border-2 border-primary bg-surface p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span id="confirm-title" class="font-headline text-title-md text-on-surface">Confirm Human Authorisation</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">REVIEWER: ELENA VANCE</span>
+              </div>
+              <p id="confirm-summary" class="font-body text-body-md text-on-surface"></p>
+              <p id="confirm-recipients" class="font-mono text-mono-sm text-on-surface-variant"></p>
+              <label class="flex items-start gap-sm pt-xs cursor-pointer">
+                <input type="checkbox" id="confirm-checkbox" class="mt-0.5 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-body text-label-sm text-on-surface">I confirm I am authorised as Elena Vance (Recruitment Manager) to record this decision.</span>
+              </label>
+              <p id="confirm-error" class="hidden font-mono text-mono-sm text-secondary">Confirmation checkbox is required before executing.</p>
+              <div class="flex items-center justify-end gap-sm pt-xs">
+                <button type="button" onclick="cancelConfirmation()" class="px-md py-xs border border-outline bg-surface-container font-label text-label-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Cancel</button>
+                <button type="button" onclick="executeConfirmedAction()" id="confirm-execute-btn" class="px-md py-xs bg-primary text-on-primary font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Confirm Authorisation</button>
+              </div>
+            </section>
+
+            <!-- Reason Input Panel for Request Changes / Return for More Information -->
+            <section id="reason-box" class="hidden border-2 border-outline bg-surface p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <label for="reason-input" id="reason-title" class="font-headline text-title-md text-on-surface">Specify Reason</label>
+                <span class="font-mono text-mono-sm text-on-surface-variant">REQUIRED EXPLANATION</span>
+              </div>
+              <p id="reason-helper" class="font-body text-label-sm text-on-surface-variant"></p>
+              <textarea id="reason-input" rows="2" placeholder="Enter specific instructions or missing information details..." class="w-full p-sm rounded-sm border border-outline bg-surface-container text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary"></textarea>
+              <p id="reason-error" class="hidden font-mono text-mono-sm text-secondary">Please provide a meaningful explanation (at least 10 characters).</p>
+              <div class="flex items-center justify-end gap-sm">
+                <button type="button" onclick="cancelReasonBox()" class="px-md py-xs border border-outline bg-surface-container font-label text-label-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Cancel</button>
+                <button type="button" onclick="submitReasonAction()" id="reason-submit-btn" class="px-md py-xs bg-primary text-on-primary font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Submit</button>
+              </div>
+            </section>
+
+            <!-- Human Approval Controls -->
+            <section id="approval-controls" class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+              <div class="flex items-center gap-sm">
+                <button type="button" id="btn-approve" onclick="startConfirmation(&#39;approve&#39;)" aria-label="Approve proposed action" class="px-lg py-sm rounded-sm bg-primary text-on-primary font-label text-label-lg whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Approve</button>
+                <button type="button" id="btn-reject" onclick="startConfirmation(&#39;reject&#39;)" aria-label="Reject proposed action" class="px-lg py-sm rounded-sm bg-secondary text-on-secondary font-label text-label-lg whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Reject</button>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" id="btn-changes" onclick="openReasonBox(&#39;changes&#39;)" aria-label="Request changes from agent" class="px-md py-sm rounded-sm border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-container-high whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Request Changes</button>
+                <button type="button" id="btn-info" onclick="openReasonBox(&#39;info&#39;)" aria-label="Return for more information" class="px-md py-sm rounded-sm border border-outline bg-surface font-label text-label-sm text-on-surface-variant hover:text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Return for More Information</button>
+              </div>
+            </section>
+
+            <!-- Decision History -->
+            <section class="border-t border-outline pt-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface uppercase">Decision History &amp; Accountability</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ATTRIBUTED AUDIT LOG</span>
+              </div>
+              <div id="detail-history-list" class="flex flex-col divide-y divide-outline border border-outline bg-surface"></div>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const decisions = {
+      candidates: {
+        key: 'candidates',
+        shortTitle: '12 shortlisted candidates',
+        tag: 'A · CANDIDATE REVIEW',
+        agent: 'AGENT 01 · APPLICATION SCREENING AGENT',
+        heading: 'Review 12 shortlisted candidates for final interview stage',
+        proposal: 'Proposed: Advance 12 shortlisted sample candidates from Initial Screening to the Engineering & Product interview shortlist upon human approval.',
+        why: 'Verified rule: Applications passed automated completeness checks against the 2027 programme baseline.',
+        records: '12 candidate records (sample IDs #TF-27-0412 to #TF-27-0891) · Engineering (8), Product (4) · Internal status only',
+        permissions: 'Read: Applications, Transcripts · Write: Shortlist Flag · Prohibited: Final Offer / Rejection',
+        ifApproved: '12 candidates move to Human Review approved status and unlock interview slot scheduling.',
+        ifRejected: 'Candidates remain in Initial Screening for manual re-evaluation by the hiring panel.',
+        reversibility: 'Reversible: Stage assignment can be rolled back prior to interview dispatch.',
+        status: 'PENDING',
+        resolved: false,
+        decisionNote: '',
+        evidence: [
+          { type: 'VERIFIED BUSINESS RULE', tone: 'success', text: 'Graduation year (2027) and application completeness verified for all 12 sample records.' },
+          { type: 'ILLUSTRATIVE SAMPLE DATA', tone: 'primary', text: '12 profiles grouped for manager review using illustrative criteria (no automated qualification score claimed).' },
+          { type: 'MISSING INFORMATION', tone: 'warning', text: '2 sample candidates have optional portfolio links that could not be parsed automatically.' }
+        ],
+        history: [
+          { actor: 'Application Screening Agent', event: 'Agent prepared the action.', time: 'Today, 08:40', status: 'PREPARED' },
+          { actor: 'Eligibility & Completeness Check', event: 'Supporting evidence was assembled.', time: 'Today, 08:42', status: 'VERIFIED' },
+          { actor: 'Approval Gate #AG-198', event: 'Human review was requested.', time: 'Today, 08:43', status: 'AWAITING' }
+        ]
+      },
+      invitations: {
+        key: 'invitations',
+        shortTitle: '18 interview invitations',
+        tag: 'B · INTERVIEW INVITATIONS',
+        agent: 'AGENT 02 · CANDIDATE SCHEDULING AGENT',
+        heading: 'Approve 18 interview invitations for shortlisted candidates',
+        proposal: 'Proposed: Queue and dispatch 18 external calendar invitations with 30-minute panel slots upon human authorisation (not yet sent).',
+        why: 'Verified rule: Shortlisted candidates cleared initial review and panelist availability was matched for next week.',
+        records: 'External recipients: 18 shortlisted candidates (#TF-27-0412 … #TF-27-0891) & 4 hiring-manager panelists · Draft IDs #INV-401 to #INV-418',
+        permissions: 'Read: Panelist Calendars · Hold: External Email Dispatch · Requires: Explicit Human Authorisation',
+        ifApproved: 'Candidate Scheduling Agent dispatches 18 external calendar invitations and updates KPIs.',
+        ifRejected: 'All 18 draft invitations are cancelled and tentative panel calendar holds are released.',
+        reversibility: 'Irreversible once dispatched: External emails cannot be recalled, only rescheduled.',
+        status: 'AWAITING APPROVAL',
+        resolved: false,
+        decisionNote: '',
+        evidence: [
+          { type: 'VERIFIED BUSINESS RULE', tone: 'success', text: 'All 4 interview panelists confirmed calendar availability for proposed 30-minute windows.' },
+          { type: 'ILLUSTRATIVE SAMPLE DATA', tone: 'primary', text: 'Agent paired sample candidates with panelists by track and timezone overlap (advisory only).' },
+          { type: 'MISSING INFORMATION', tone: 'warning', text: '1 sample candidate (#TF-27-0619) has not confirmed preferred timezone; default BST applied.' }
+        ],
+        history: [
+          { actor: 'Candidate Scheduling Agent', event: 'Agent prepared the action.', time: 'Today, 09:14', status: 'PREPARED' },
+          { actor: 'Calendar & Availability Sync', event: 'Supporting evidence was assembled.', time: 'Today, 09:16', status: 'VERIFIED' },
+          { actor: 'Approval Gate #AG-204', event: 'Human review was requested.', time: 'Today, 09:17', status: 'AWAITING' }
+        ]
+      },
+      exceptions: {
+        key: 'exceptions',
+        shortTitle: '3 eligibility exceptions',
+        tag: 'C · ELIGIBILITY EXCEPTIONS',
+        agent: 'AGENT 01 · APPLICATION SCREENING AGENT',
+        heading: 'Resolve 3 eligibility exceptions requiring policy assessment',
+        proposal: 'Proposed: Flag 3 international degree equivalency cases for human policy override or decline (no automated decision taken).',
+        why: 'Verified rule: Automated rules could not map 3 non-standard university grading scales to the 2027 baseline.',
+        records: '3 candidate records (sample IDs #TF-27-0194, #TF-27-0508, #TF-27-0772) · 48h SLA remaining',
+        permissions: 'Read: Academic Records · Write: Exception Flag · Prohibited: Policy Override',
+        ifApproved: 'Exceptions are marked eligible by human authority and enter Initial Screening.',
+        ifRejected: 'Candidates are queued for standard ineligibility notice after 48-hour cooling window.',
+        reversibility: 'Reversible via HR Administrator audit override.',
+        status: 'URGENT · 48H',
+        resolved: false,
+        decisionNote: '',
+        evidence: [
+          { type: 'VERIFIED BUSINESS RULE', tone: 'success', text: 'Official degree transcripts uploaded and authenticated for all 3 sample applicants.' },
+          { type: 'ILLUSTRATIVE SAMPLE DATA', tone: 'primary', text: 'Agent flagged equivalency uncertainty without assigning any pass/fail qualification score.' },
+          { type: 'MISSING INFORMATION', tone: 'warning', text: 'National grading conversion table missing for 2 partner institutions.' }
+        ],
+        history: [
+          { actor: 'Application Screening Agent', event: 'Agent prepared the action.', time: 'Today, 07:55', status: 'PREPARED' },
+          { actor: 'Eligibility Rule Engine', event: 'Supporting evidence was assembled.', time: 'Today, 07:56', status: 'FLAGGED' },
+          { actor: 'Approval Gate #AG-191', event: 'Human review was requested.', time: 'Today, 07:58', status: 'URGENT' }
+        ]
+      }
+    };
+
+    let activeKey = 'invitations';
+    let pendingConfirmType = null;
+    let pendingReasonType = null;
+    let lastFocusedElement = null;
+
+    function announce(message) {
+      const el = document.getElementById('sr-announcer');
+      if (el) {
+        el.textContent = '';
+        setTimeout(() => { el.textContent = message; }, 20);
+      }
+    }
+
+    function openDrawer(key) {
+      lastFocusedElement = document.activeElement;
+      const overlay = document.getElementById('drawer-overlay');
+      overlay.classList.remove('hidden');
+      selectDecision(key || 'invitations');
+      document.getElementById('drawer-close-btn').focus();
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.add('hidden');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('drawer-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closeDrawer();
+        }
+      }
+    });
+
+    function renderQueues() {
+      const openList = document.getElementById('open-queue-list');
+      const resolvedList = document.getElementById('resolved-queue-list');
+      const openEmpty = document.getElementById('open-queue-empty');
+      const resolvedPlaceholder = document.getElementById('resolved-queue-placeholder');
+
+      openList.innerHTML = '';
+      resolvedList.innerHTML = '';
+
+      let openCount = 0;
+      let resolvedCount = 0;
+
+      Object.values(decisions).forEach(d => {
+        const isActive = d.key === activeKey;
+        const borderCls = isActive ? 'bg-surface-container border-l-2 border-secondary' : 'hover:bg-surface-container-high/50 border-l-2 border-transparent';
+        const badgeCls = d.status === 'APPROVED'
+          ? 'border-success text-success'
+          : d.status === 'REJECTED'
+            ? 'border-secondary text-secondary'
+            : d.status === 'CHANGES REQUESTED' || d.status === 'AWAITING FURTHER INFORMATION' || d.status === 'URGENT · 48H'
+              ? 'border-warning text-warning'
+              : d.status === 'AWAITING APPROVAL'
+                ? 'border-secondary text-secondary'
+                : 'border-outline text-on-surface-variant';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'queue-item-' + d.key;
+        btn.setAttribute('aria-label', `Inspect ${d.tag}: ${d.shortTitle}, status ${d.status}`);
+        btn.onclick = () => selectDecision(d.key);
+        btn.className = `text-left p-lg flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${borderCls}`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-mono text-mono-sm text-on-surface-variant">${d.tag}</span>
+            <span class="px-xs py-0.5 border font-mono text-mono-sm ${badgeCls}">${d.status === 'AWAITING APPROVAL' ? 'AWAITING' : d.status === 'AWAITING FURTHER INFORMATION' ? 'INFO REQ' : d.status}</span>
+          </div>
+          <span class="font-title text-title-md text-on-surface">${d.shortTitle}</span>
+          <span class="font-body text-label-sm text-on-surface-variant">${d.resolved ? 'Outcome recorded · Inspect audit log' : d.why.replace('Verified rule: ', '')}</span>
+        `;
+
+        if (d.resolved) {
+          resolvedCount++;
+          resolvedList.appendChild(btn);
+        } else {
+          openCount++;
+          openList.appendChild(btn);
+        }
+      });
+
+      openEmpty.classList.toggle('hidden', openCount > 0);
+      if (resolvedCount === 0) {
+        resolvedList.appendChild(resolvedPlaceholder);
+        resolvedPlaceholder.classList.remove('hidden');
+      }
+
+      document.getElementById('open-queue-counter').textContent = `${openCount} OPEN`;
+      document.getElementById('resolved-queue-counter').textContent = `${resolvedCount} RESOLVED`;
+      document.getElementById('drawer-urgency-badge').textContent = openCount > 0
+        ? `${openCount} OPEN DECISION${openCount === 1 ? '' : 'S'} · REVIEW REQUIRED`
+        : '0 OPEN DECISIONS · QUEUE CLEAR';
+      document.getElementById('dash-pending-count').textContent = `0${openCount} REQUIRED`;
+      document.getElementById('nav-approvals-count').textContent = `0${openCount}`;
+    }
+
+    function updateControlStates(d) {
+      const btnApprove = document.getElementById('btn-approve');
+      const btnReject = document.getElementById('btn-reject');
+      const btnChanges = document.getElementById('btn-changes');
+      const btnInfo = document.getElementById('btn-info');
+
+      const allButtons = [btnApprove, btnReject, btnChanges, btnInfo];
+      allButtons.forEach(b => {
+        b.disabled = false;
+        b.removeAttribute('aria-disabled');
+        b.classList.remove('opacity-40', 'cursor-not-allowed');
+      });
+
+      if (d.resolved) {
+        // Terminal or returned-to-agent state: lock all decision controls to prevent duplicate or contradictory actions
+        allButtons.forEach(b => {
+          b.disabled = true;
+          b.setAttribute('aria-disabled', 'true');
+          b.classList.add('opacity-40', 'cursor-not-allowed');
+        });
+      } else if (d.status === 'AWAITING FURTHER INFORMATION') {
+        // Preserved as open awaiting information; prevent premature approval/rejection or duplicate info request
+        [btnApprove, btnReject, btnInfo].forEach(b => {
+          b.disabled = true;
+          b.setAttribute('aria-disabled', 'true');
+          b.classList.add('opacity-40', 'cursor-not-allowed');
+        });
+      }
+    }
+
+    function selectDecision(key) {
+      activeKey = key;
+      cancelConfirmation();
+      cancelReasonBox();
+
+      const loadingBanner = document.getElementById('detail-loading-banner');
+      loadingBanner.classList.remove('hidden');
+      setTimeout(() => { loadingBanner.classList.add('hidden'); }, 140);
+
+      renderQueues();
+
+      const d = decisions[key];
+      document.getElementById('detail-category-tag').textContent = d.tag;
+      document.getElementById('detail-agent-name').textContent = d.agent;
+      document.getElementById('detail-heading').textContent = d.heading;
+      document.getElementById('detail-proposal').textContent = d.proposal;
+      document.getElementById('detail-why').textContent = d.why;
+      document.getElementById('detail-records').textContent = d.records;
+      document.getElementById('detail-permissions').textContent = d.permissions;
+      document.getElementById('detail-if-approved').textContent = d.ifApproved;
+      document.getElementById('detail-if-rejected').textContent = d.ifRejected;
+      document.getElementById('detail-reversibility').textContent = d.reversibility;
+
+      const evList = document.getElementById('detail-evidence-list');
+      evList.innerHTML = d.evidence.map(e => {
+        const colorCls = e.tone === 'success' ? 'text-success border-success' : e.tone === 'warning' ? 'text-warning border-warning' : 'text-primary border-primary';
+        return `<div class="p-sm flex items-start gap-md">
+          <span class="shrink-0 px-xs py-0.5 border font-mono text-mono-sm ${colorCls}">${e.type}</span>
+          <span class="font-body text-label-sm text-on-surface">${e.text}</span>
+        </div>`;
+      }).join('');
+
+      renderHistory(d);
+      updateControlStates(d);
+
+      const banner = document.getElementById('detail-status-banner');
+      const noteEl = document.getElementById('detail-status-note');
+      if (d.resolved || d.status === 'AWAITING FURTHER INFORMATION') {
+        banner.classList.remove('hidden');
+        const tone = d.status === 'APPROVED' ? 'border-success text-success' : d.status === 'REJECTED' ? 'border-secondary text-secondary' : 'border-warning text-warning';
+        banner.className = 'border p-md flex items-center justify-between gap-md bg-surface ' + tone;
+        document.getElementById('detail-status-title').textContent = d.resolved
+          ? `Decision Finalised (${d.status}) — Controls Locked`
+          : 'Awaiting Further Information (Not Approved or Rejected)';
+        document.getElementById('detail-status-meta').textContent = 'Recorded by Elena Vance · Recruitment Manager';
+        if (d.decisionNote) {
+          noteEl.textContent = 'Recorded note: ' + d.decisionNote;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+        }
+        document.getElementById('detail-status-chip').textContent = d.status;
+        document.getElementById('detail-status-chip').className = 'shrink-0 px-sm py-0.5 border font-mono text-mono-sm ' + tone;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderHistory(d) {
+      const hList = document.getElementById('detail-history-list');
+      hList.innerHTML = d.history.map(h => {
+        const stColor = h.status === 'APPROVED' || h.status === 'VERIFIED'
+          ? 'text-success'
+          : h.status === 'REJECTED' || h.status === 'AWAITING'
+            ? 'text-secondary'
+            : h.status === 'CHANGES REQUESTED' || h.status === 'AWAITING FURTHER INFORMATION' || h.status === 'URGENT'
+              ? 'text-warning'
+              : 'text-on-surface-variant';
+        return `<div class="px-md py-sm flex items-center justify-between gap-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface">${h.actor}</span>
+            <span class="font-body text-label-sm text-on-surface-variant">${h.event}</span>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block font-mono text-mono-sm ${stColor}">${h.status}</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">${h.time}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function startConfirmation(type) {
+      const d = decisions[activeKey];
+      if (d.resolved || d.status === 'AWAITING FURTHER INFORMATION') return;
+      cancelReasonBox();
+      pendingConfirmType = type;
+      const box = document.getElementById('confirmation-box');
+      box.classList.remove('hidden');
+      document.getElementById('confirm-checkbox').checked = false;
+      document.getElementById('confirm-error').classList.add('hidden');
+
+      const isApprove = type === 'approve';
+      document.getElementById('confirm-title').textContent = isApprove ? 'Confirm Approval Authorisation' : 'Confirm Rejection Authorisation';
+      document.getElementById('confirm-summary').textContent = isApprove
+        ? `You are authorising Elena Vance (Recruitment Manager) to execute: "${d.heading}". ${d.reversibility}`
+        : `You are rejecting the agent proposal: "${d.heading}". ${d.ifRejected}`;
+      document.getElementById('confirm-recipients').textContent = 'Scope: ' + d.records;
+      const execBtn = document.getElementById('confirm-execute-btn');
+      execBtn.textContent = isApprove ? 'Confirm & Approve' : 'Confirm & Reject';
+      execBtn.className = isApprove
+        ? 'px-md py-xs bg-primary text-on-primary font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+        : 'px-md py-xs bg-secondary text-on-secondary font-label text-label-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+      document.getElementById('confirm-checkbox').focus();
+    }
+
+    function cancelConfirmation() {
+      pendingConfirmType = null;
+      const box = document.getElementById('confirmation-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function executeConfirmedAction() {
+      if (!pendingConfirmType) return;
+      const checked = document.getElementById('confirm-checkbox').checked;
+      if (!checked) {
+        document.getElementById('confirm-error').classList.remove('hidden');
+        return;
+      }
+      const newStatus = pendingConfirmType === 'approve' ? 'APPROVED' : 'REJECTED';
+      recordHumanDecision(newStatus, '', true);
+      cancelConfirmation();
+    }
+
+    function openReasonBox(kind) {
+      const d = decisions[activeKey];
+      if (d.resolved) return;
+      if (kind === 'info' && d.status === 'AWAITING FURTHER INFORMATION') return;
+      cancelConfirmation();
+      pendingReasonType = kind;
+      const box = document.getElementById('reason-box');
+      box.classList.remove('hidden');
+      document.getElementById('reason-error').classList.add('hidden');
+      const input = document.getElementById('reason-input');
+      input.value = '';
+
+      if (kind === 'changes') {
+        document.getElementById('reason-title').textContent = 'Request Changes — Revised-Task Instructions';
+        document.getElementById('reason-helper').textContent = 'Explain what the agent must revise before re-submitting for human review.';
+        document.getElementById('reason-submit-btn').textContent = 'Send Revision Request to Agent';
+      } else {
+        document.getElementById('reason-title').textContent = 'Return for More Information';
+        document.getElementById('reason-helper').textContent = 'Specify what missing information is required. Decision remains open and is not approved or rejected.';
+        document.getElementById('reason-submit-btn').textContent = 'Record Information Request';
+      }
+      input.focus();
+    }
+
+    function cancelReasonBox() {
+      pendingReasonType = null;
+      const box = document.getElementById('reason-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function submitReasonAction() {
+      if (!pendingReasonType) return;
+      const explanation = document.getElementById('reason-input').value.trim();
+      if (explanation.length < 10) {
+        document.getElementById('reason-error').classList.remove('hidden');
+        document.getElementById('reason-input').focus();
+        return;
+      }
+      if (pendingReasonType === 'changes') {
+        recordHumanDecision('CHANGES REQUESTED', explanation, true);
+      } else {
+        recordHumanDecision('AWAITING FURTHER INFORMATION', explanation, false);
+      }
+      cancelReasonBox();
+    }
+
+    function recordHumanDecision(newStatus, note, isResolved) {
+      const d = decisions[activeKey];
+      const now = new Date();
+      const timeStr = `Today, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      d.status = newStatus;
+      d.resolved = isResolved;
+      if (note) d.decisionNote = note;
+
+      const eventSummary = newStatus === 'CHANGES REQUESTED'
+        ? `Returned to ${d.agent.split('·')[1].trim()} as revised-task request: "${note}"`
+        : newStatus === 'AWAITING FURTHER INFORMATION'
+          ? `Requested missing information: "${note}"`
+          : `Human decision was recorded (${newStatus.toLowerCase()}).`;
+
+      d.history.push({
+        actor: 'Elena Vance (Recruitment Manager)',
+        event: eventSummary,
+        time: timeStr,
+        status: newStatus
+      });
+
+      document.getElementById('dash-status-' + activeKey).textContent = `${newStatus} by Elena Vance · ${timeStr}`;
+
+      const actList = document.getElementById('dashboard-activity-list');
+      const statusCls = newStatus === 'APPROVED' ? 'text-success' : newStatus === 'REJECTED' ? 'text-secondary' : 'text-warning';
+      const entry = document.createElement('div');
+      entry.className = 'py-sm first:pt-0 flex items-center justify-between gap-sm';
+      entry.innerHTML = `<div class="flex flex-col">
+        <span class="font-label text-label-sm text-on-surface">Elena Vance (Recruitment Manager)</span>
+        <span class="font-body text-label-sm text-on-surface-variant">${d.heading}.</span>
+      </div>
+      <div class="text-right shrink-0">
+        <span class="block font-mono text-mono-sm ${statusCls}">${newStatus}</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant">Just now</span>
+      </div>`;
+      actList.prepend(entry);
+
+      announce(`Decision updated for ${d.shortTitle}: ${newStatus} by Elena Vance.`);
+      selectDecision(activeKey);
+    }
+
+    // Initialize default open state on Interview Invitations
+    selectDecision('invitations');
+  </script>
+
+
+</body></html>

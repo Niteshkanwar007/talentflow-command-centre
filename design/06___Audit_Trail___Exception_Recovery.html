@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow — 06 Audit Trail &amp; Exception Recovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15a6485f14ed952===../../design-systems/06-swiss-precision-minimalism/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111827',
+        'on-primary': '#FFFFFF',
+        'secondary': '#DC2626',
+        'on-secondary': '#FFFFFF',
+        'accent': '#DC2626',
+        'surface': '#FAFAFA',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'kpi': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'kpi-value': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '15px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '15px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs pb-md border-b border-outline">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-sm bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary">hub</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">TalentFlow</span>
+              <span class="font-mono text-mono-sm text-secondary">SWISS GRID</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">06</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
+          <a href="CommandCentreSwissMinimalism.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-body-md">Overview</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">school</span>
+            <span class="text-body-md">Internship Programmes</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-body-md">Applications</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-body-md">Candidates</span>
+          </a>
+          <a href="AgentOperations.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <span class="text-body-md">AI Agents</span>
+          </a>
+          <a href="AuditTrailRecovery.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-surface-container-high border-l-2 border-secondary text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">history</span>
+            <span>Agent Activity</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="text-body-md">Interviews</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center justify-between px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span class="text-body-md">Approvals</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">03</span>
+          </a>
+          <a href="AgentWorkflowPlanning.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="text-body-md">Workflow Planning</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">hub</span>
+            <span class="text-body-md">Integrations</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">GOVERNANCE</span>
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-variant">Human sign-off required</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-2xl bg-surface-container border-b border-outline flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-on-surface">domain</span>
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap">Meridian Global Group</span>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative w-80">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="audit-search" type="text" oninput="filterAudit()" placeholder="Filter by actor, record ID, exception..." class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <span class="font-mono text-mono-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="toggleExportPreview()" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Audit Summary Preview</button>
+          <a href="PendingHumanDecisionsDrawer.html" aria-label="Notification centre" class="relative p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <div class="flex items-center gap-sm pl-xs">
+            <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-none">Elena Vance</span>
+              <span class="font-body text-label-sm text-on-surface-variant">Recruitment Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+        <!-- Page Header -->
+        <section class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-sm py-0.5 border border-outline bg-surface-container font-mono text-mono-sm text-secondary">SCREEN 06 · IMMUTABLE GOVERNANCE LEDGER</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Audit Trail &amp; Exception Recovery</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Chronological human and AI activity with state transitions, exception diagnostics and controlled recovery actions.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="setFilter(&#39;all&#39;)" id="flt-all" class="px-md py-sm rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">All Events</button>
+            <button type="button" onclick="setFilter(&#39;human&#39;)" id="flt-human" class="px-md py-sm rounded-sm border border-outline bg-surface-container font-label text-label-sm text-on-surface whitespace-nowrap">Human Decisions</button>
+            <button type="button" onclick="setFilter(&#39;ai&#39;)" id="flt-ai" class="px-md py-sm rounded-sm border border-outline bg-surface-container font-label text-label-sm text-on-surface whitespace-nowrap">AI Actions</button>
+            <button type="button" onclick="setFilter(&#39;exception&#39;)" id="flt-exception" class="px-md py-sm rounded-sm border border-secondary bg-surface-container font-label text-label-sm text-secondary whitespace-nowrap">Exceptions (2)</button>
+          </div>
+        </section>
+
+        <!-- Audit Summary Preview Drawer/Panel (Hidden by default) -->
+        <section id="export-preview" class="hidden border border-primary bg-surface-container p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between border-b border-outline pb-sm">
+            <span class="font-headline text-title-md text-on-surface">Local Audit Summary Preview (Illustrative Prototype)</span>
+            <button type="button" onclick="toggleExportPreview()" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">Close</button>
+          </div>
+          <pre id="export-preview-text" class="font-mono text-mono-sm text-on-surface bg-surface border border-outline p-md overflow-x-auto"></pre>
+        </section>
+
+        <!-- Status Feedback -->
+        <div id="recovery-status" role="status" aria-live="polite" class="hidden border border-outline bg-surface-container px-lg py-sm font-body text-body-md text-on-surface"></div>
+
+        <!-- Main Grid: Chronological Table + Exception Recovery Panel -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <!-- Left 8 Columns: Chronological Audit Ledger -->
+          <section class="col-span-8 border border-outline bg-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-outline pb-sm">
+              <h2 class="font-headline text-headline-md text-on-surface uppercase">Chronological Activity Ledger</h2>
+              <span id="audit-count" class="font-mono text-mono-sm text-on-surface-variant">6 RECORDS</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline font-label text-label-sm text-on-surface-variant uppercase">
+                    <th class="py-sm pr-md">Timestamp</th>
+                    <th class="py-sm pr-md">Actor &amp; Role</th>
+                    <th class="py-sm pr-md">Action &amp; Target</th>
+                    <th class="py-sm pr-md">State Transition</th>
+                    <th class="py-sm text-right">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody" class="divide-y divide-outline"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 4 Columns: Exception Diagnostics & Recovery Controls -->
+          <div class="col-span-4 flex flex-col gap-lg">
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Exception Recovery</h2>
+                <span id="exc-badge" class="px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary">EXC-2026-09</span>
+              </div>
+
+              <div id="exc-detail" class="flex flex-col gap-sm"></div>
+
+              <div class="flex items-center gap-sm flex-wrap pt-xs">
+                <button type="button" onclick="recoverAction(&#39;retry&#39;)" class="px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Retry</button>
+                <button type="button" onclick="recoverAction(&#39;reverse&#39;)" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Reverse</button>
+                <button type="button" onclick="recoverAction(&#39;escalate&#39;)" class="px-md py-sm rounded-sm border border-secondary bg-secondary text-on-secondary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Escalate</button>
+              </div>
+            </section>
+
+            <!-- Permission & Approval History -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase whitespace-nowrap">Permission Log</h2>
+                <a href="PendingHumanDecisionsDrawer.html" class="font-mono text-mono-sm text-secondary hover:underline">Approvals →</a>
+              </div>
+              <div class="flex flex-col divide-y divide-outline">
+                <div class="py-xs first:pt-0 flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Agent 02 · Hold Gate Enforced</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">18 drafts blocked from SMTP</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-success">ENFORCED</span>
+                </div>
+                <div class="py-xs flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Elena Vance · Shortlist Sign-Off</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Batch #SP27-SL-04 approved</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary">ATTRIBUTED</span>
+                </div>
+                <div class="py-xs last:pb-0 flex items-center justify-between gap-sm">
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-sm text-on-surface">Agent 01 · Read/Flag Scope</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Auto-rejection disabled</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-success">ACTIVE</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const auditEvents = [
+      {
+        id: 'LOG-904',
+        time: '09:17:49',
+        actor: 'Application Screening Agent',
+        actorType: 'ai',
+        role: 'AI Agent 01',
+        action: 'Degree Equivalency Lookup (#TF-27-0194)',
+        prev: 'QUEUED',
+        curr: 'EXCEPTION',
+        tone: 'secondary',
+        isException: true,
+        excCode: 'EXC-2026-09',
+        classification: 'EXTERNAL REGISTRY MISMATCH',
+        explanation: 'NUS 4-year Honours calendar offset and missing UK visa tier metadata prevented automated eligibility verification.',
+        recommendation: 'Escalate to HR Administrator & Recruitment Manager in Pending Human Decisions, or retry after candidate uploads visa status.'
+      },
+      {
+        id: 'LOG-903',
+        time: '09:14:22',
+        actor: 'Application Screening Agent',
+        actorType: 'ai',
+        role: 'AI Agent 01',
+        action: 'Transcript Scale Parse (#TF-27-0619)',
+        prev: 'PROCESSING',
+        curr: 'WARNING',
+        tone: 'warning',
+        isException: true,
+        excCode: 'EXC-2026-08',
+        classification: 'MISSING CONVERSION TABLE',
+        explanation: 'TU Munich transcript uses 1.0–5.0 grading scale without an attached ECTS conversion table.',
+        recommendation: 'Hold record in Awaiting Info until candidate provides official conversion sheet.'
+      },
+      {
+        id: 'LOG-902',
+        time: '09:02:10',
+        actor: 'Elena Vance',
+        actorType: 'human',
+        role: 'Recruitment Manager',
+        action: 'Approved Shortlist Batch #SP27-SL-04',
+        prev: 'PENDING REVIEW',
+        curr: 'APPROVED',
+        tone: 'success',
+        isException: false
+      },
+      {
+        id: 'LOG-901',
+        time: '08:47:12',
+        actor: 'Candidate Scheduling Agent',
+        actorType: 'ai',
+        role: 'AI Agent 02',
+        action: 'Staged 18 Interview Invitations (#INV-401–#INV-418)',
+        prev: 'DRAFTING',
+        curr: 'HELD AT GATE',
+        tone: 'secondary',
+        isException: false
+      },
+      {
+        id: 'LOG-900',
+        time: '08:21:05',
+        actor: 'Elena Vance',
+        actorType: 'human',
+        role: 'Recruitment Manager',
+        action: 'Recorded Reviewer Note on #TF-27-0412',
+        prev: 'HUMAN REVIEW',
+        curr: 'NOTE LOGGED',
+        tone: 'primary',
+        isException: false
+      },
+      {
+        id: 'LOG-899',
+        time: '08:07:02',
+        actor: 'Recruitment Insights Agent',
+        actorType: 'ai',
+        role: 'AI Agent 03',
+        action: 'Published Pipeline Summary (2,480 records)',
+        prev: 'RUNNING',
+        curr: 'COMPLETED',
+        tone: 'success',
+        isException: false
+      }
+    ];
+
+    let currentFilter = 'all';
+    let selectedExcId = 'LOG-904';
+
+    function renderAudit() {
+      const q = document.getElementById('audit-search').value.trim().toLowerCase();
+      const rows = auditEvents.filter(ev => {
+        if (currentFilter === 'human' && ev.actorType !== 'human') return false;
+        if (currentFilter === 'ai' && ev.actorType !== 'ai') return false;
+        if (currentFilter === 'exception' && !ev.isException) return false;
+        if (q && !(ev.actor + ' ' + ev.action + ' ' + ev.curr).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('audit-count').textContent = rows.length + ' RECORDS';
+      document.getElementById('audit-tbody').innerHTML = rows.map(ev => `
+        <tr class="hover:bg-surface-container-high/40">
+          <td class="py-sm pr-md font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">${ev.time}</td>
+          <td class="py-sm pr-md">
+            <span class="font-label text-label-sm text-on-surface block">${ev.actor}</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">${ev.role}</span>
+          </td>
+          <td class="py-sm pr-md font-body text-body-md text-on-surface">${ev.action}</td>
+          <td class="py-sm pr-md whitespace-nowrap">
+            <span class="font-mono text-mono-sm text-on-surface-variant">${ev.prev}</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant"> → </span>
+            <span class="font-mono text-mono-sm text-${ev.tone}">${ev.curr}</span>
+          </td>
+          <td class="py-sm text-right">
+            ${ev.isException ? `<button type="button" onclick="selectException('${ev.id}')" class="px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary hover:bg-secondary hover:text-on-secondary">Diagnose</button>` : '<span class="font-mono text-mono-sm text-on-surface-variant">—</span>'}
+          </td>
+        </tr>
+      `).join('');
+
+      renderExceptionPanel();
+    }
+
+    function renderExceptionPanel() {
+      const ev = auditEvents.find(e => e.id === selectedExcId) || auditEvents[0];
+      document.getElementById('exc-badge').textContent = ev.excCode || ev.id;
+      document.getElementById('exc-detail').innerHTML = `
+        <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-mono text-mono-sm text-secondary">${ev.classification || 'AUDIT EVENT'}</span>
+          <span class="font-label text-label-lg text-on-surface">${ev.action}</span>
+          <span class="font-body text-label-sm text-on-surface-variant">${ev.explanation || ''}</span>
+        </div>
+        <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface uppercase">Recommended Recovery</span>
+          <span class="font-body text-label-sm text-on-surface">${ev.recommendation || ''}</span>
+        </div>
+      `;
+    }
+
+    function selectException(id) {
+      selectedExcId = id;
+      renderExceptionPanel();
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      ['all', 'human', 'ai', 'exception'].forEach(k => {
+        const btn = document.getElementById('flt-' + k);
+        if (k === f) {
+          btn.className = 'px-md py-sm rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm whitespace-nowrap';
+        } else {
+          btn.className = 'px-md py-sm rounded-sm border border-outline bg-surface-container font-label text-label-sm whitespace-nowrap ' + (k === 'exception' ? 'border-secondary text-secondary' : 'text-on-surface');
+        }
+      });
+      renderAudit();
+    }
+
+    function filterAudit() {
+      renderAudit();
+    }
+
+    function recoverAction(type) {
+      const ev = auditEvents.find(e => e.id === selectedExcId);
+      const box = document.getElementById('recovery-status');
+      box.classList.remove('hidden');
+      if (type === 'retry') {
+        ev.prev = ev.curr;
+        ev.curr = 'RETRY QUEUED';
+        ev.tone = 'primary';
+        box.textContent = 'Retry queued for ' + ev.action + ' by Elena Vance (Prototype state).';
+      } else if (type === 'reverse') {
+        ev.prev = ev.curr;
+        ev.curr = 'REVERSED';
+        ev.tone = 'success';
+        box.textContent = 'State reversed to clean pre-exception checkpoint for ' + ev.action + '.';
+      } else {
+        ev.prev = ev.curr;
+        ev.curr = 'ESCALATED TO HR';
+        ev.tone = 'secondary';
+        box.textContent = 'Escalated ' + ev.excCode + ' to HR Administrator with full audit context.';
+      }
+      renderAudit();
+    }
+
+    function toggleExportPreview() {
+      const panel = document.getElementById('export-preview');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('export-preview-text').textContent = auditEvents.map(e => `${e.time} | ${e.id} | ${e.actor} | ${e.action} | ${e.prev} -> ${e.curr}`).join('\n');
+      }
+    }
+
+    renderAudit();
+  </script>
+
+
+</body></html>

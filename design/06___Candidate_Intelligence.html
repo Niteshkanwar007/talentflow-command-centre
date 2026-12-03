@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow — 06 Candidate Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15a6485f14ed952===../../design-systems/06-swiss-precision-minimalism/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111827',
+        'on-primary': '#FFFFFF',
+        'secondary': '#DC2626',
+        'on-secondary': '#FFFFFF',
+        'accent': '#DC2626',
+        'surface': '#FAFAFA',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'kpi': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'kpi-value': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '15px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '15px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs pb-md border-b border-outline">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-sm bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary">hub</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">TalentFlow</span>
+              <span class="font-mono text-mono-sm text-secondary">SWISS GRID</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">06</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
+          <a href="CommandCentreSwissMinimalism.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-body-md">Overview</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">school</span>
+            <span class="text-body-md">Internship Programmes</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-body-md">Applications</span>
+          </a>
+          <a href="CandidateIntelligence.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-surface-container-high border-l-2 border-secondary text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">group</span>
+            <span>Candidates</span>
+          </a>
+          <a href="AgentOperations.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <span class="text-body-md">AI Agents</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-body-md">Agent Activity</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="text-body-md">Interviews</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center justify-between px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span class="text-body-md">Approvals</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">03</span>
+          </a>
+          <a href="AgentWorkflowPlanning.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="text-body-md">Workflow Planning</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">hub</span>
+            <span class="text-body-md">Integrations</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">GOVERNANCE</span>
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-variant">Human sign-off required</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-2xl bg-surface-container border-b border-outline flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-on-surface">domain</span>
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap">Meridian Global Group</span>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative w-80">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input type="text" placeholder="Search candidate ID, track, university..." class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <span class="font-mono text-mono-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="PendingHumanDecisionsDrawer.html" aria-label="Notification centre" class="relative p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <div class="flex items-center gap-sm pl-xs">
+            <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-none">Elena Vance</span>
+              <span class="font-body text-label-sm text-on-surface-variant">Recruitment Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+        <!-- Page Header -->
+        <section class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-sm py-0.5 border border-outline bg-surface-container font-mono text-mono-sm text-secondary">SCREEN 04 · EVIDENCE-FIRST EVALUATION</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Candidate Intelligence</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Verified records, structured evidence, AI observations and human judgement — separated by provenance.</p>
+          </div>
+          <div class="border border-outline bg-surface-container rounded-sm px-lg py-sm flex items-center gap-md">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Evidence Standard</span>
+              <span class="font-title text-title-md text-on-surface">No Unverified Auto-Scoring</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs border border-primary text-primary font-mono text-mono-sm whitespace-nowrap">
+              HUMAN DECISION ONLY
+            </span>
+          </div>
+        </section>
+
+        <!-- Candidate Selector Strip -->
+        <section aria-label="Candidate Queue" class="grid grid-cols-3 border border-outline bg-surface-container divide-x divide-outline">
+          <button type="button" onclick="selectCandidate(&#39;0412&#39;)" id="cand-tab-0412" class="p-lg text-left bg-surface-container-high border-b-2 border-secondary flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono text-mono-sm text-on-surface-variant">#TF-27-0412</span>
+              <span class="px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary">SHORTLISTED</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Amina Okafor</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Track: Software Engineering · Imperial College</span>
+          </button>
+
+          <button type="button" onclick="selectCandidate(&#39;0619&#39;)" id="cand-tab-0619" class="p-lg text-left bg-surface-container hover:bg-surface-container-high/50 border-b-2 border-transparent flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono text-mono-sm text-on-surface-variant">#TF-27-0619</span>
+              <span class="px-sm py-0.5 border border-warning font-mono text-mono-sm text-warning">PENDING INFO</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Lukas Weber</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Track: Data Science · TU Munich</span>
+          </button>
+
+          <button type="button" onclick="selectCandidate(&#39;0194&#39;)" id="cand-tab-0194" class="p-lg text-left bg-surface-container hover:bg-surface-container-high/50 border-b-2 border-transparent flex flex-col gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono text-mono-sm text-secondary">#TF-27-0194</span>
+              <span class="px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary">ELIGIBILITY EXCEPTION</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Priya Nair</span>
+            <span class="font-body text-label-sm text-on-surface-variant">Track: Product Operations · NUS</span>
+          </button>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <!-- Left 7 Columns: Profile, Education/Experience/Skills, Evidence-Backed Assessment, History -->
+          <div class="col-span-7 flex flex-col gap-lg">
+            <!-- Profile & Application Info -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md border-b border-outline pb-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <span id="c-id" class="font-mono text-mono-sm text-secondary">#TF-27-0412</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">·</span>
+                    <span id="c-track" class="font-mono text-mono-sm text-on-surface">SOFTWARE ENGINEERING TRACK</span>
+                  </div>
+                  <h2 id="c-name" class="font-headline text-headline-md text-on-surface">Amina Okafor</h2>
+                  <p id="c-meta" class="font-body text-body-md text-on-surface-variant">MSc Computing (Expected 2027) · Imperial College London · London, UK</p>
+                </div>
+                <span id="c-stage-badge" class="shrink-0 px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary whitespace-nowrap">HUMAN REVIEW</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-md">
+                <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Submitted</span>
+                  <span id="c-submitted" class="font-mono text-mono-sm text-on-surface">2026-11-18 14:22 UTC</span>
+                </div>
+                <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Right to Work</span>
+                  <span id="c-rtw" class="font-mono text-mono-sm text-success">VERIFIED (UK)</span>
+                </div>
+                <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Availability</span>
+                  <span id="c-avail" class="font-mono text-mono-sm text-on-surface">Jun–Sep 2027</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Education, Experience & Skills (Verified Facts) -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">Education, Experience &amp; Skills</h2>
+                <span class="px-sm py-0.5 border border-success font-mono text-mono-sm text-success">VERIFIED FACTS</span>
+              </div>
+
+              <div class="flex flex-col gap-md">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase block mb-xs">Education</span>
+                  <p id="c-edu" class="font-body text-body-md text-on-surface"></p>
+                </div>
+                <div class="border-t border-outline pt-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase block mb-xs">Prior Experience</span>
+                  <ul id="c-exp" class="flex flex-col gap-xs font-body text-body-md text-on-surface"></ul>
+                </div>
+                <div class="border-t border-outline pt-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase block mb-xs">Verified Technical Skills</span>
+                  <div id="c-skills" class="flex flex-wrap gap-xs"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Evidence-Backed Assessment -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Evidence-Backed Assessment</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">RUBRIC v2027.2 · NO NUMERIC SCORE</span>
+              </div>
+              <div id="c-assessment" class="flex flex-col divide-y divide-outline"></div>
+            </section>
+
+            <!-- Recruitment Stage History -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Recruitment-Stage History</h2>
+                <a href="ConnectedWorkflow.html" class="font-mono text-mono-sm text-secondary hover:underline">View Pipeline →</a>
+              </div>
+              <div id="c-history" class="flex flex-col divide-y divide-outline"></div>
+            </section>
+          </div>
+
+          <!-- Right 5 Columns: Eligibility, AI Observations, Discrepancies, Human Notes, Recommendation -->
+          <div class="col-span-5 flex flex-col gap-lg">
+            <!-- Eligibility Criteria & Verification -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Eligibility Verification</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PROGRAMME RULES</span>
+              </div>
+              <div id="c-eligibility" class="flex flex-col divide-y divide-outline"></div>
+            </section>
+
+            <!-- Agent-Generated Observations (Clearly Labeled Inferred) -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Agent Observations</h2>
+                <span class="px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary">AI-INFERRED</span>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-variant">Derived from submitted materials by Application Screening Agent; requires human verification before hiring decisions.</p>
+              <ul id="c-observations" class="flex flex-col gap-sm"></ul>
+            </section>
+
+            <!-- Missing Information & Discrepancies -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Missing Info &amp; Discrepancies</h2>
+                <span class="px-sm py-0.5 border border-secondary font-mono text-mono-sm text-secondary">UNRESOLVED</span>
+              </div>
+              <div id="c-gaps" class="flex flex-col gap-sm"></div>
+            </section>
+
+            <!-- Recommendation with Transparent Supporting Evidence -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">System Recommendation</h2>
+                <span class="px-sm py-0.5 border border-outline font-mono text-mono-sm text-on-surface-variant">ADVISORY ONLY</span>
+              </div>
+              <div id="c-rec" class="border border-outline bg-surface p-md flex flex-col gap-xs"></div>
+              <div class="flex items-center gap-sm pt-xs">
+                <a href="PendingHumanDecisionsDrawer.html" class="flex-1 text-center px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Review in Approval Drawer</a>
+              </div>
+            </section>
+
+            <!-- Human Reviewer Notes -->
+            <section class="border border-outline bg-surface-container p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-outline pb-sm">
+                <h2 class="font-headline text-title-md text-on-surface uppercase">Human Reviewer Notes</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ELENA VANCE</span>
+              </div>
+              <div id="c-notes-list" class="flex flex-col gap-sm"></div>
+              <div class="flex flex-col gap-sm">
+                <label for="reviewer-note-input" class="font-label text-label-sm text-on-surface-variant">Add attributable reviewer note</label>
+                <textarea id="reviewer-note-input" rows="2" placeholder="Record interview focus areas or verification notes..." class="w-full rounded-sm border border-outline bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+                <div class="flex items-center justify-between gap-sm">
+                  <span id="note-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-success"></span>
+                  <button type="button" onclick="saveNote()" class="px-md py-sm rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Save Reviewer Note</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const candidates = {
+      '0412': {
+        id: '#TF-27-0412',
+        track: 'SOFTWARE ENGINEERING TRACK',
+        name: 'Amina Okafor',
+        meta: 'MSc Computing (Expected 2027) · Imperial College London · London, UK',
+        stage: 'HUMAN REVIEW',
+        submitted: '2026-11-18 14:22 UTC',
+        rtw: 'VERIFIED (UK)',
+        avail: 'Jun–Sep 2027',
+        edu: 'MSc Computing, Imperial College London (2026–2027); BSc Computer Science (First Class Honours), University of Manchester (2023–2026). Official transcript uploaded.',
+        exp: [
+          'Summer Software Engineering Intern, FinLedger UK (Jun–Sep 2025) — Built Go microservice test harness.',
+          'Undergraduate Teaching Assistant, Algorithms & Data Structures (2024–2025).'
+        ],
+        skills: ['Python', 'Go', 'TypeScript', 'PostgreSQL', 'Distributed Systems', 'Automated Testing'],
+        assessment: [
+          { criterion: 'Systems & Software Fundamentals', evidence: 'Verified First Class BSc modules in Operating Systems and Distributed Algorithms; Go service PRs referenced in portfolio.', status: 'MET' },
+          { criterion: 'Collaborative Engineering Practice', evidence: '12-week team internship at FinLedger UK; written mentor reference attached.', status: 'MET' },
+          { criterion: 'Domain Problem Framing', evidence: 'Technical work sample demonstrates clear trade-off analysis on latency vs consistency.', status: 'MET' }
+        ],
+        history: [
+          { time: '2026-11-18', event: 'Application Received', actor: 'Candidate Portal', state: 'LOGGED' },
+          { time: '2026-11-19', event: 'Eligibility & Transcript Verification', actor: 'Agent 01', state: 'VERIFIED' },
+          { time: '2026-11-21', event: 'Shortlisted for Manager Review', actor: 'Elena Vance', state: 'CURRENT' }
+        ],
+        eligibility: [
+          { rule: 'Enrolled in 2027 graduating cohort', status: 'VERIFIED', tone: 'success' },
+          { rule: 'UK Work Authorisation', status: 'VERIFIED', tone: 'success' },
+          { rule: 'Full 12-week Summer Availability', status: 'VERIFIED', tone: 'success' }
+        ],
+        observations: [
+          'Inferred strong alignment with Backend Platform team based on Go and PostgreSQL coursework.',
+          'Work sample documentation is unusually thorough compared with cohort baseline.'
+        ],
+        gaps: [
+          { title: 'No missing eligibility documents', detail: 'All required transcripts and references are attached and verified.', tone: 'success' }
+        ],
+        recAction: 'Advance to Technical Interview (Panel B)',
+        recDetail: 'Advisory recommendation based on 3/3 met rubric criteria and zero unresolved eligibility gaps. Final decision remains with the Recruitment Manager.',
+        notes: [
+          { author: 'Elena Vance', time: '2026-11-21 10:15 UTC', text: 'Strong systems background; ask about FinLedger test harness ownership during technical interview.' }
+        ]
+      },
+      '0619': {
+        id: '#TF-27-0619',
+        track: 'DATA SCIENCE TRACK',
+        name: 'Lukas Weber',
+        meta: 'MSc Data Engineering (Expected 2027) · Technical University of Munich · Munich, DE',
+        stage: 'AWAITING INFO',
+        submitted: '2026-11-17 09:45 UTC',
+        rtw: 'VERIFIED (EU)',
+        avail: 'Jun–Sep 2027',
+        edu: 'MSc Data Engineering, TU Munich (2025–2027); BSc Mathematics, LMU Munich (2022–2025). Transcript uploaded (German grading scale).',
+        exp: [
+          'Working Student — Applied ML, Munich Mobility Lab (10 months, 2025–2026).',
+          'Research Assistant — Time-Series Forecasting, LMU Statistics (2024).'
+        ],
+        skills: ['Python', 'SQL', 'PyTorch', 'dbt', 'Statistical Modelling', 'Experiment Design'],
+        assessment: [
+          { criterion: 'Quantitative & Statistical Rigour', evidence: 'Verified BSc Mathematics coursework in probability and stochastic processes.', status: 'MET' },
+          { criterion: 'Production Data Workflows', evidence: 'Working student experience with dbt pipelines; awaiting code sample clarification.', status: 'PARTIAL' }
+        ],
+        history: [
+          { time: '2026-11-17', event: 'Application Received', actor: 'Candidate Portal', state: 'LOGGED' },
+          { time: '2026-11-19', event: 'Transcript Scale Flagged', actor: 'Agent 01', state: 'FLAGGED' },
+          { time: '2026-11-20', event: 'Returned for Additional Info', actor: 'Elena Vance', state: 'CURRENT' }
+        ],
+        eligibility: [
+          { rule: 'Enrolled in 2027 graduating cohort', status: 'VERIFIED', tone: 'success' },
+          { rule: 'EU Work Authorisation', status: 'VERIFIED', tone: 'success' },
+          { rule: 'Official English Grade Conversion', status: 'MISSING', tone: 'warning' }
+        ],
+        observations: [
+          'Inferred strong fit for Analytics & Experimentation track given LMU Mathematics foundation.'
+        ],
+        gaps: [
+          { title: 'Missing Grade Conversion Table', detail: 'TU Munich transcript uses 1.0–5.0 scale without official ECTS conversion attachment.', tone: 'secondary' }
+        ],
+        recAction: 'Hold pending ECTS conversion sheet',
+        recDetail: 'Advisory: Do not schedule interview until official grading scale conversion is uploaded.',
+        notes: [
+          { author: 'Elena Vance', time: '2026-11-20 16:04 UTC', text: 'Requested ECTS conversion sheet from candidate; keep in Awaiting Info.' }
+        ]
+      },
+      '0194': {
+        id: '#TF-27-0194',
+        track: 'PRODUCT OPERATIONS TRACK',
+        name: 'Priya Nair',
+        meta: 'BEng Industrial & Systems Engineering (2027) · National University of Singapore · SG',
+        stage: 'ELIGIBILITY EXCEPTION',
+        submitted: '2026-11-16 18:10 UTC',
+        rtw: 'SPONSORSHIP CHECK',
+        avail: 'May–Aug 2027',
+        edu: 'BEng Industrial & Systems Engineering, National University of Singapore (2023–2027). Exchange semester at ETH Zurich (2025).',
+        exp: [
+          'Operations Analyst Intern, Grab Singapore (Summer 2025).',
+          'President, NUS Operations Research Society (2025–2026).'
+        ],
+        skills: ['SQL', 'Process Mapping', 'Operations Research', 'Excel/Python', 'Stakeholder Alignment'],
+        assessment: [
+          { criterion: 'Operational Analysis & Tooling', evidence: 'Verified Grab internship KPI dashboard project and ETH Zurich supply chain coursework.', status: 'MET' },
+          { criterion: 'Programme Window Alignment', evidence: 'Available May–Aug 2027; standard London cohort starts June 14.', status: 'EXCEPTION' }
+        ],
+        history: [
+          { time: '2026-11-16', event: 'Application Received', actor: 'Candidate Portal', state: 'LOGGED' },
+          { time: '2026-11-18', event: 'Degree Equivalency & Visa Exception Flagged', actor: 'Agent 01', state: 'EXCEPTION' }
+        ],
+        eligibility: [
+          { rule: '4-year Honours Equivalency', status: 'NEEDS HUMAN REVIEW', tone: 'secondary' },
+          { rule: 'Short-term Visa Sponsorship (UK)', status: 'HR CHECK', tone: 'warning' },
+          { rule: '12-week Duration Requirement', status: 'VERIFIED', tone: 'success' }
+        ],
+        observations: [
+          'Inferred strong operational leadership from NUS Operations Research Society and Grab internship.'
+        ],
+        gaps: [
+          { title: 'Degree Equivalency & Cohort Start Offset', detail: 'Singapore academic calendar ends May; candidate requests 2-week earlier start.', tone: 'secondary' }
+        ],
+        recAction: 'Human Assessment Required (Eligibility Exception)',
+        recDetail: 'Agent 01 escalated this record because cohort start-date exceptions and visa sponsorship require HR & Manager sign-off.',
+        notes: []
+      }
+    };
+
+    let activeId = '0412';
+
+    function renderCandidate(id) {
+      activeId = id;
+      const c = candidates[id];
+      ['0412', '0619', '0194'].forEach(k => {
+        const tab = document.getElementById('cand-tab-' + k);
+        if (k === id) {
+          tab.classList.add('bg-surface-container-high', 'border-secondary');
+          tab.classList.remove('bg-surface-container', 'border-transparent');
+        } else {
+          tab.classList.remove('bg-surface-container-high', 'border-secondary');
+          tab.classList.add('bg-surface-container', 'border-transparent');
+        }
+      });
+
+      document.getElementById('c-id').textContent = c.id;
+      document.getElementById('c-track').textContent = c.track;
+      document.getElementById('c-name').textContent = c.name;
+      document.getElementById('c-meta').textContent = c.meta;
+      document.getElementById('c-stage-badge').textContent = c.stage;
+      document.getElementById('c-submitted').textContent = c.submitted;
+      document.getElementById('c-rtw').textContent = c.rtw;
+      document.getElementById('c-avail').textContent = c.avail;
+      document.getElementById('c-edu').textContent = c.edu;
+
+      document.getElementById('c-exp').innerHTML = c.exp.map(e => `<li class="flex items-start gap-xs"><span class="font-mono text-mono-sm text-on-surface-variant">•</span><span>${e}</span></li>`).join('');
+      document.getElementById('c-skills').innerHTML = c.skills.map(s => `<span class="px-sm py-0.5 border border-outline bg-surface font-mono text-mono-sm text-on-surface">${s}</span>`).join('');
+
+      document.getElementById('c-assessment').innerHTML = c.assessment.map(a => `
+        <div class="py-sm first:pt-0 last:pb-0 flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">${a.criterion}</span>
+            <span class="font-body text-label-sm text-on-surface-variant">${a.evidence}</span>
+          </div>
+          <span class="shrink-0 px-sm py-0.5 border ${a.status === 'MET' ? 'border-success text-success' : 'border-warning text-warning'} font-mono text-mono-sm">${a.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('c-history').innerHTML = c.history.map(h => `
+        <div class="py-xs first:pt-0 last:pb-0 flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant">${h.time}</span>
+            <span class="font-label text-label-sm text-on-surface">${h.event}</span>
+            <span class="font-body text-label-sm text-on-surface-variant">(${h.actor})</span>
+          </div>
+          <span class="font-mono text-mono-sm text-primary">${h.state}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('c-eligibility').innerHTML = c.eligibility.map(el => `
+        <div class="py-xs first:pt-0 last:pb-0 flex items-center justify-between gap-sm">
+          <span class="font-body text-body-md text-on-surface">${el.rule}</span>
+          <span class="font-mono text-mono-sm text-${el.tone}">${el.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('c-observations').innerHTML = c.observations.map(o => `
+        <li class="border border-outline bg-surface p-sm font-body text-label-sm text-on-surface">${o}</li>
+      `).join('');
+
+      document.getElementById('c-gaps').innerHTML = c.gaps.map(g => `
+        <div class="border border-${g.tone} bg-surface p-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-${g.tone}">${g.title}</span>
+          <span class="font-body text-label-sm text-on-surface">${g.detail}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('c-rec').innerHTML = `
+        <span class="font-label text-label-lg text-on-surface">${c.recAction}</span>
+        <span class="font-body text-label-sm text-on-surface-variant">${c.recDetail}</span>
+      `;
+
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const notes = candidates[activeId].notes;
+      document.getElementById('c-notes-list').innerHTML = notes.length ? notes.map(n => `
+        <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface">${n.author}</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">${n.time}</span>
+          </div>
+          <span class="font-body text-label-sm text-on-surface">${n.text}</span>
+        </div>
+      `).join('') : '<span class="font-body text-label-sm text-on-surface-variant">No human reviewer notes recorded yet.</span>';
+    }
+
+    function selectCandidate(id) {
+      document.getElementById('note-status').textContent = '';
+      renderCandidate(id);
+    }
+
+    function saveNote() {
+      const input = document.getElementById('reviewer-note-input');
+      const text = input.value.trim();
+      if (!text) return;
+      candidates[activeId].notes.unshift({
+        author: 'Elena Vance',
+        time: 'Just now (Prototype)',
+        text
+      });
+      input.value = '';
+      renderNotes();
+      document.getElementById('note-status').textContent = 'Note saved locally';
+    }
+
+    renderCandidate('0412');
+  </script>
+
+
+</body></html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentFlow — 06 Connected Recruitment Workflow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15a6485f14ed952===../../design-systems/06-swiss-precision-minimalism/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#111827',
+        'on-primary': '#FFFFFF',
+        'secondary': '#DC2626',
+        'on-secondary': '#FFFFFF',
+        'accent': '#DC2626',
+        'surface': '#FAFAFA',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F3F4F6',
+        'on-surface': '#111827',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'kpi': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'kpi-value': ['28px', { lineHeight: '32px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'body-md': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '15px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '15px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-size: 18px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container border-r border-outline flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs pb-md border-b border-outline">
+          <div class="flex items-center gap-sm">
+            <div class="w-7 h-7 rounded-sm bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary">hub</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">TalentFlow</span>
+              <span class="font-mono text-mono-sm text-secondary">SWISS GRID</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">06</span>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-xs">
+          <a href="CommandCentreSwissMinimalism.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-body-md">Overview</span>
+          </a>
+          <a href="ConnectedWorkflow.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-sm bg-surface-container-high border-l-2 border-secondary text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">school</span>
+            <span>Internship Programmes</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">description</span>
+            <span class="text-body-md">Applications</span>
+          </a>
+          <a href="CandidateIntelligence.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">group</span>
+            <span class="text-body-md">Candidates</span>
+          </a>
+          <a href="AgentOperations.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <span class="text-body-md">AI Agents</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-body-md">Agent Activity</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span class="text-body-md">Interviews</span>
+          </a>
+          <a href="PendingHumanDecisionsDrawer.html" class="flex items-center justify-between px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined">verified_user</span>
+              <span class="text-body-md">Approvals</span>
+            </span>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums">03</span>
+          </a>
+          <a href="AgentWorkflowPlanning.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="text-body-md">Workflow Planning</span>
+          </a>
+          <a href="ConnectedWorkflow.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">hub</span>
+            <span class="text-body-md">Integrations</span>
+          </a>
+          <a href="AuditTrailRecovery.html" class="flex items-center gap-md px-md py-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline pt-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface">GOVERNANCE</span>
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-variant">Human sign-off required</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-2xl bg-surface-container border-b border-outline flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg">
+          <button type="button" class="flex items-center gap-sm px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-on-surface">domain</span>
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap">Meridian Global Group</span>
+            <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+          </button>
+          <div class="relative w-80">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input type="text" placeholder="Search workflow stages, gates, rules..." class="w-full pl-9 pr-12 py-1.5 rounded-sm bg-surface border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <span class="font-mono text-mono-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2">⌘K</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="AgentWorkflowPlanning.html" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Plan New Workflow</a>
+          <a href="PendingHumanDecisionsDrawer.html" aria-label="Notification centre" class="relative p-sm rounded-sm border border-outline text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-secondary text-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <div class="flex items-center gap-sm pl-xs">
+            <div class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">EV</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface leading-none">Elena Vance</span>
+              <span class="font-body text-label-sm text-on-surface-variant">Recruitment Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+        <!-- Page Header -->
+        <section class="flex items-center justify-between gap-lg pb-md border-b border-outline">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-sm py-0.5 border border-outline bg-surface-container font-mono text-mono-sm text-secondary">SCREEN 07 · END-TO-END ORCHESTRATION</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Connected Recruitment Workflow</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Complete 8-stage architecture for Summer Internship Programme 2027 showing automation boundaries, approval gates and exception paths.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="px-sm py-xs border border-primary font-mono text-mono-sm text-primary">AUTOMATED</span>
+            <span class="px-sm py-xs border border-secondary font-mono text-mono-sm text-secondary">HUMAN APPROVAL GATE</span>
+            <span class="px-sm py-xs border border-success font-mono text-mono-sm text-success">HUMAN DECISION ONLY</span>
+          </div>
+        </section>
+
+        <!-- 8-Stage Connected Matrix -->
+        <section id="stages-grid" aria-label="8-Stage Recruitment Architecture" class="grid grid-cols-4 border border-outline bg-surface-container divide-x divide-y divide-outline"></section>
+
+        <!-- Stage Detail & Dependencies -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <section class="col-span-7 border border-outline bg-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-outline pb-sm">
+              <div class="flex items-center gap-sm">
+                <span id="s-num" class="font-mono text-mono-sm text-secondary">STAGE 04</span>
+                <h2 id="s-title" class="font-headline text-headline-md text-on-surface uppercase">Candidate Evaluation</h2>
+              </div>
+              <span id="s-mode" class="px-sm py-0.5 border border-primary font-mono text-mono-sm text-primary">AI-ASSISTED</span>
+            </div>
+
+            <p id="s-desc" class="font-body text-body-md text-on-surface-variant"></p>
+
+            <div class="grid grid-cols-3 gap-md">
+              <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Volume</span>
+                <span id="s-count" class="font-kpi text-kpi-value text-on-surface tabular-nums">64</span>
+              </div>
+              <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Owner / Agent</span>
+                <span id="s-owner" class="font-title text-title-md text-on-surface">Agent 01 + Manager</span>
+              </div>
+              <div class="border border-outline bg-surface p-sm flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Stage Status</span>
+                <span id="s-status" class="font-mono text-mono-sm text-primary">ACTIVE</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-md pt-xs border-t border-outline">
+              <a id="s-link" href="CandidateIntelligence.html" class="px-md py-sm rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Open Linked Workspace →</a>
+              <button type="button" onclick="toggleStageHold()" class="px-md py-sm rounded-sm border border-outline bg-surface hover:bg-surface-container-high font-label text-label-sm text-on-surface whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Toggle Stage Hold (Prototype)</button>
+            </div>
+          </section>
+
+          <section class="col-span-5 border border-outline bg-surface-container p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-outline pb-sm">
+              <h2 class="font-headline text-title-md text-on-surface uppercase">Dependencies &amp; Exception Paths</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant">ROUTING RULES</span>
+            </div>
+            <div id="s-deps" class="flex flex-col gap-sm"></div>
+            <div class="border-t border-outline pt-sm flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-surface-variant">Exceptions route automatically to Audit Trail &amp; Human Decisions.</span>
+              <a href="AuditTrailRecovery.html" class="font-mono text-mono-sm text-secondary hover:underline whitespace-nowrap">Exception Log →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        num: '01',
+        title: 'Applications Received',
+        count: '2,480',
+        mode: 'AUTOMATED',
+        tone: 'primary',
+        owner: 'Intake Portal',
+        status: 'ACTIVE',
+        desc: 'Candidate submissions across 6 Summer Internship tracks are ingested, deduplicated, and assigned tracking IDs (#TF-27-XXXX).',
+        link: 'CommandCentreSwissMinimalism.html',
+        linkText: 'View in Command Centre →',
+        deps: [
+          'Upstream: External Career Portal & University Feeds',
+          'Exception Path: Incomplete file attachments flagged for Stage 02'
+        ]
+      },
+      {
+        num: '02',
+        title: 'Eligibility Verification',
+        count: '186',
+        mode: 'AUTOMATED + GATE',
+        tone: 'primary',
+        owner: 'Agent 01',
+        status: 'PROCESSING',
+        desc: 'Application Screening Agent checks graduation cohort, right-to-work, and university accreditation. Edge cases cannot be auto-rejected.',
+        link: 'AgentOperations.html',
+        linkText: 'Inspect Agent 01 →',
+        deps: [
+          'Upstream: Stage 01 complete applications',
+          'Exception Path: 3 degree equivalency flags routed to Pending Human Decisions'
+        ]
+      },
+      {
+        num: '03',
+        title: 'Initial Screening',
+        count: '186',
+        mode: 'AUTOMATED',
+        tone: 'primary',
+        owner: 'Agent 01 (Rubric)',
+        status: 'ACTIVE',
+        desc: 'Structured rubric v2027.2 extracts verified education, experience, and skills without assigning opaque numerical hiring scores.',
+        link: 'AgentOperations.html',
+        linkText: 'View Screening Run →',
+        deps: [
+          'Upstream: Passed or cleared Stage 02 eligibility',
+          'Exception Path: Missing transcript scale held in Awaiting Info'
+        ]
+      },
+      {
+        num: '04',
+        title: 'Candidate Evaluation',
+        count: '64',
+        mode: 'AI-ASSISTED',
+        tone: 'primary',
+        owner: 'Candidate Intelligence',
+        status: 'ACTIVE',
+        desc: 'Hiring managers and reviewers inspect verified facts, AI-inferred observations, and unresolved discrepancies side by side.',
+        link: 'CandidateIntelligence.html',
+        linkText: 'Open Candidate Intelligence →',
+        deps: [
+          'Upstream: Stage 03 evidence packets',
+          'Exception Path: Discrepancies escalate to HR Administrator'
+        ]
+      },
+      {
+        num: '05',
+        title: 'Human Review',
+        count: '64',
+        mode: 'HUMAN APPROVAL GATE',
+        tone: 'secondary',
+        owner: 'Elena Vance',
+        status: '03 GATES OPEN',
+        desc: 'Mandatory human sign-off on shortlisted candidates, interview invitation batches, and eligibility exceptions.',
+        link: 'PendingHumanDecisionsDrawer.html',
+        linkText: 'Open Pending Human Decisions →',
+        deps: [
+          'Upstream: Stage 04 evaluated shortlists',
+          'Exception Path: Request Changes returns task to Agent 01 or 02'
+        ]
+      },
+      {
+        num: '06',
+        title: 'Interview Scheduling',
+        count: '28',
+        mode: 'HUMAN APPROVAL GATE',
+        tone: 'secondary',
+        owner: 'Agent 02 (Gated)',
+        status: '18 HELD',
+        desc: 'Candidate Scheduling Agent matches interviewer calendars and stages 18 invitation drafts (#INV-401–#INV-418), held until approved.',
+        link: 'AgentWorkflowPlanning.html',
+        linkText: 'Inspect Scheduling Plan →',
+        deps: [
+          'Upstream: Stage 05 shortlist approval',
+          'Exception Path: Calendar conflicts hold draft for manual slot selection'
+        ]
+      },
+      {
+        num: '07',
+        title: 'Final Decision',
+        count: '12',
+        mode: 'HUMAN DECISION ONLY',
+        tone: 'success',
+        owner: 'Hiring Committee',
+        status: '3 DUE 48H',
+        desc: 'Exclusively human hiring decision based on panel feedback and verified evidence. AI agents have zero write access.',
+        link: 'CandidateIntelligence.html',
+        linkText: 'Review Finalists →',
+        deps: [
+          'Upstream: Completed Stage 06 panel scorecards',
+          'Exception Path: Split panel escalates to Programme Director'
+        ]
+      },
+      {
+        num: '08',
+        title: 'Offer Preparation',
+        count: '12',
+        mode: 'HUMAN DECISION ONLY',
+        tone: 'success',
+        owner: 'HR Administrator',
+        status: 'FINAL SIGN-OFF',
+        desc: 'HR prepares formal offer letters and onboarding compliance checks after final human sign-off.',
+        link: 'AuditTrailRecovery.html',
+        linkText: 'View Governance Ledger →',
+        deps: [
+          'Upstream: Stage 07 signed hiring decision',
+          'Exception Path: Visa sponsorship exceptions route to Global Mobility'
+        ]
+      }
+    ];
+
+    let selectedStage = 4;
+
+    function renderStages() {
+      document.getElementById('stages-grid').innerHTML = stages.map((st, idx) => `
+        <button type="button" onclick="selectStage(${idx})" class="p-lg text-left flex flex-col gap-xs ${idx === selectedStage ? 'bg-surface-container border-b-2 border-secondary' : 'bg-surface-container hover:bg-surface-container-high/50'} focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-mono-sm text-on-surface-variant">STAGE ${st.num}</span>
+            <span class="font-mono text-mono-sm text-${st.tone}">${st.status}</span>
+          </div>
+          <span class="font-title text-title-md text-on-surface">${st.title}</span>
+          <span class="font-kpi text-headline-md text-on-surface tabular-nums">${st.count}</span>
+          <span class="font-mono text-mono-sm text-${st.tone}">${st.mode}</span>
+        </button>
+      `).join('');
+
+      const cur = stages[selectedStage];
+      document.getElementById('s-num').textContent = 'STAGE ' + cur.num;
+      document.getElementById('s-title').textContent = cur.title;
+      const modeEl = document.getElementById('s-mode');
+      modeEl.textContent = cur.mode;
+      modeEl.className = `px-sm py-0.5 border border-${cur.tone} font-mono text-mono-sm text-${cur.tone}`;
+      document.getElementById('s-desc').textContent = cur.desc;
+      document.getElementById('s-count').textContent = cur.count;
+      document.getElementById('s-owner').textContent = cur.owner;
+      document.getElementById('s-status').textContent = cur.status;
+      const link = document.getElementById('s-link');
+      link.href = cur.link;
+      link.textContent = cur.linkText;
+
+      document.getElementById('s-deps').innerHTML = cur.deps.map(d => `
+        <div class="border border-outline bg-surface p-sm font-body text-body-md text-on-surface">${d}</div>
+      `).join('');
+    }
+
+    function selectStage(idx) {
+      selectedStage = idx;
+      renderStages();
+    }
+
+    function toggleStageHold() {
+      const cur = stages[selectedStage];
+      cur.status = cur.status === 'PAUSED (PROTOTYPE)' ? 'ACTIVE' : 'PAUSED (PROTOTYPE)';
+      renderStages();
+    }
+
+    renderStages();
+  </script>
+
+
+</body></html>
